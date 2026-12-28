@@ -376,7 +376,7 @@ const spades=trickGame('spades',{
 });
 
 /* ---------- Hearts with friends: the host's device runs the game, friends connect by invite link ---------- */
-const SITE='https://skrilla242.github.io/skrillaverse/apps/skrillacards/';
+const SITE='https://skrilla242.github.io/Skrillaverse/apps/skrillacards/';
 let NET=null;
 const netId=c=>'skrillagames-'+c, cv=c=>c.s+','+c.r;
 const netCode=()=>[...crypto.getRandomValues(new Uint8Array(10))].map(n=>'abcdefghjkmnpqrstuvwxyz23456789'[n%31]).join('');
