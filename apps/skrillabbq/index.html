@@ -1,0 +1,192 @@
+<!doctype html><html><head><script src="../../js/local-claude.js"></script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>SkrillaBBQ</title>
+<meta name="claude:search" content="SkrillaBBQ is a backyard BBQ cooking app with a recipe box for steak, fajitas, al pastor, burgers and brisket, where you can save your own recipes. It also has tutorial videos, Instagram BBQ creators like Meat Church, safe meat temperatures and grill cleaning steps.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: butcher-paper recipe box, sticky tabs, one column of cards that opens into detail */
+:root{--bg:#f4e3d7;--card:#fff9f4;--fg:#221a16;--dim:#6b5a50;--line:#dcc2b0;--money:#1d6b44;--on-money:#fff;--ember:#b3400f;
+--display:'Alfa Slab One',Georgia,serif;--body:'Work Sans',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161a17;--card:#212722;--fg:#f4e9e1;--dim:#b4a79e;--line:#39423b;--money:#5fc28c;--on-money:#0d1b13;--ember:#ff8a4c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#161a17;--card:#212722;--fg:#f4e9e1;--dim:#b4a79e;--line:#39423b;--money:#5fc28c;--on-money:#0d1b13;--ember:#ff8a4c;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--body)}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:2.4rem}h1 span{color:var(--money)}
+h2{font-size:1.5rem;margin:8px 0}h3{font-size:1.05rem}
+p{margin:6px 0}.dim{color:var(--dim);font-size:.9rem}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px 0;z-index:11}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:12}
+nav a{text-align:center;padding:9px 2px;border-radius:6px;color:var(--fg);text-decoration:none;font-weight:700;font-size:.9rem;border:1px solid var(--line)}
+nav a[aria-current=page]{background:var(--money);border-color:var(--money);color:var(--on-money)}
+button,.btn{font:700 .9rem var(--body);padding:9px 14px;border-radius:6px;border:1px solid var(--money);background:var(--money);color:var(--on-money);cursor:pointer;text-decoration:none;display:inline-block}
+button.alt,.btn.alt{background:transparent;color:var(--money)}
+button.danger{background:transparent;border-color:var(--ember);color:var(--ember)}
+:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+input,select,textarea{font:inherit;width:100%;box-sizing:border-box;padding:9px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg)}
+label.f{display:block;font-weight:700;font-size:.9rem;margin-top:12px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}.bar input{flex:1;min-width:0;width:auto}
+.list{display:grid;gap:10px;margin-top:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;min-width:0;overflow-wrap:anywhere}
+a.card{color:inherit;text-decoration:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+a.card:hover{border-color:var(--money)}
+.temp{font-family:var(--display);color:var(--ember);white-space:nowrap}
+ul.check{list-style:none;padding:0;margin:8px 0}ul.check li{padding:4px 0}
+ul.check label{display:flex;gap:10px;align-items:flex-start}ul.check input{width:18px;height:18px;margin-top:3px;flex:none;accent-color:var(--money)}
+ul.check input:checked+span{text-decoration:line-through;color:var(--dim)}
+ol li{margin-bottom:8px}a{color:var(--money)}
+table{border-collapse:collapse;width:100%}td{padding:5px 0;border-top:1px solid var(--line)}td+td{text-align:right;white-space:nowrap;padding-left:10px;font-weight:700}
+</style>
+<div class="wrap">
+<header><h1>Skrilla<span>BBQ</span></h1><p class="dim">Fire, smoke and your recipe box.</p></header>
+<nav aria-label="Sections"><a href="#recipes">Recipes</a><a href="#videos">Videos</a><a href="#creators">Creators</a><a href="#cleaning">Cleaning</a></nav>
+<main id="main"></main>
+</div>
+<script>
+const YT=id=>'https://youtu.be/'+id;
+const BUILT=[
+{id:'steak',cat:'Steak',title:'Reverse-seared ribeye',time:'About 1 hr',temp:'Pull 130°F',video:YT('6EHzaxLuh-0'),videoName:'Meat Church: open fire steak',
+ingredients:'2 ribeyes, 1½ inches thick\n1 tbsp kosher salt\n2 tsp coarse black pepper\n1 tsp garlic powder\n2 tbsp butter',
+steps:'Season all sides and rest 30 minutes in the fridge.\nSet the grill for two zones and hold the cool side near 250°F.\nCook on the cool side, lid closed, to 115°F inside.\nSear over high heat 1 to 2 minutes per side, to about 130°F.\nTop with butter, rest 5 to 10 minutes, slice against the grain.',notes:'130°F is a chef-style medium-rare. USDA advises 145°F plus a 3 minute rest.'},
+{id:'fajitas',cat:'Fajitas',title:'Beef and chicken fajitas',time:'2 hr + marinade',temp:'145°F / 165°F',video:YT('dLMHZhl3lZg'),videoName:'Meat Church: fajitas with pico and guac',
+ingredients:'1½ lb skirt or sirloin flap\n1½ lb boneless chicken thighs\n⅓ cup lime juice\n¼ cup oil\n¼ cup soy sauce\n4 garlic cloves, minced\n2 tsp chili powder\n2 tsp cumin\n2 bell peppers, sliced\n1 onion, sliced\nFlour tortillas',
+steps:'Mix lime, oil, soy, garlic and spices. Split between two bags, one for beef and one for chicken.\nMarinate in the fridge 2 to 4 hours.\nGrill over high heat: beef to 145°F, chicken to 165°F.\nCook peppers and onion in a cast iron skillet on the grill.\nRest the meat 5 minutes, slice against the grain, serve in warm tortillas.',notes:''},
+{id:'pastor',cat:'Al pastor',title:'Grilled al pastor tacos',time:'1 hr + marinade',temp:'145°F+',video:YT('oLPMy-GmNtw'),videoName:'American Pitmaster: al pastor on a mini trompo',
+ingredients:'4 lb boneless pork shoulder\n5 guajillo chiles, seeded\n2 ancho chiles, seeded\n3 tbsp achiote paste\n½ cup pineapple juice\n¼ cup white vinegar\n4 garlic cloves\n2 tsp salt\n1 tsp oregano\n1 tsp cumin\n1 pineapple, sliced\nCorn tortillas, onion, cilantro, limes',
+steps:'Simmer the chiles 10 minutes, then blend with achiote, juice, vinegar, garlic and spices.\nSlice the pork ¼ inch thick (partly freeze it first to make this easy).\nCoat and marinate in the fridge at least 4 hours, ideally overnight.\nGrill over medium-high until charred and at least 145°F, then rest 3 minutes.\nGrill the pineapple, chop everything, and serve on warm tortillas with onion, cilantro and lime.',notes:'For a trompo: stack the slices on a skewer and cook with indirect heat, shaving off the outside as it browns.'},
+{id:'burger',cat:'Burgers',title:'Onion smash burgers',time:'25 min',temp:'160°F',video:YT('gm_W1lM4S6k'),videoName:'Meat Church: smashburger',
+ingredients:'1 lb 80/20 ground beef\n1 onion, shaved very thin\n4 slices American or cheddar cheese\n4 brioche or potato buns\n2 tbsp butter\nSalt and pepper\nPickles and sauce',
+steps:'Roll the beef into 4 balls and keep them cold.\nHeat a griddle or cast iron skillet until very hot. Butter and toast the buns.\nSet a ball down, pile onion on it and smash thin. Season.\nCook until deeply browned, flip, add cheese, and cook to 160°F.\nBuild on the buns with pickles and sauce.',notes:''},
+{id:'brisket',cat:'Brisket',title:'Salt and pepper brisket',time:'12 to 16 hr',temp:'About 203°F',video:'',videoName:'',
+ingredients:'1 whole packer brisket, 12 to 14 lb\n¼ cup coarse black pepper\n¼ cup kosher salt\nPink butcher paper',
+steps:'Trim the fat cap to about ¼ inch.\nSeason all over with the salt and pepper.\nSmoke at 250°F with post oak.\nWhen the bark is dark and set (often around 165°F), wrap in butcher paper.\nCook until a probe slides in like butter, about 203°F.\nRest at least 1 hour, wrapped, in an empty cooler. Slice against the grain.',notes:''}
+];
+const VIDEOS=[
+['Steak','Open fire steak','Meat Church','6EHzaxLuh-0'],['Steak','Caveman-style steak on the coals','Meat Church','fI7SczbiYqw'],
+['Fajitas','Fajitas with pico and guac','Meat Church','dLMHZhl3lZg'],['Fajitas','Griddle fajitas and street corn','Meat Church','4D9PfN-6zoI'],
+['Al pastor','Al pastor on a mini trompo','American Pitmaster','oLPMy-GmNtw'],['Al pastor','Smoked al pastor on a pellet grill','Pellet grill walkthrough','5B0jmgV3XRE'],
+['Burgers','Smashburger','Meat Church','gm_W1lM4S6k'],['Burgers','Butter burgers','Meat Church','rK4LcT-2kgw'],['Burgers','Brisket smashburger tacos','Meat Church','672rzvA-e3Q'],
+['More','Carnitas','Meat Church','b5Sax8yHLkI']];
+const CREATORS=[
+['Meat Church','meatchurch','Matt Pittman. Texas BBQ, rubs and how-to videos.'],
+['HowToBBQRight','howtobbqright','Malcom Reed. Competition-tested ribs, pork and more.'],
+['Chuds BBQ','chudsbbq','Bradley Robinson. Offset smokers and Texas technique.'],
+['Mad Scientist BBQ','madscientistbbq','Jeremy Yoder. The science of fire and brisket.'],
+['Hey Grill Hey','heygrillhey','Susie Bulloch. Family-friendly grilling and smoking.'],
+['Jess Pryles','jesspryles','Live-fire cooking and meat science.']];
+const CLEAN=[
+['After every cook',['Burn off leftover food for 10 minutes with the lid closed.','Scrape grates while warm with a wood scraper or bristle-free brush.','Wipe grates with a damp cloth held in tongs, then a light coat of oil.','Empty the grease tray or drip cup once cool.']],
+['Wire brush warning',['Loose metal bristles can stick to grates and end up in food.','Go bristle-free. If you do use wire, replace worn brushes and wipe and inspect the grates before cooking.']],
+['Charcoal and offset',['Wait until the ash is completely cold, often the next day.','Put ash in a lidded metal can, never cardboard or plastic.','Scrape flaking buildup from the lid and check for rust.']],
+['Gas grill',['Turn off the gas at the tank first.','Lift out grates and heat shields and wash with warm soapy water.','Brush burner ports clear and dry everything before relighting.']],
+['Pellet grill',['Unplug and let it go fully cold.','Vacuum ash from the fire pot and barrel.','Scrape the drip tray and replace foil if you use it. Check your manual.']],
+['Cast iron and griddle',['Scrape while warm; a splash of water lifts stuck bits.','Skip soaking. Dry over heat.','Rub a thin film of oil before storing.']],
+['If grease catches fire',['Close the lid and shut off the gas or vents if you can do it safely.','Never throw water on grease.','If it spreads, get away and call 911.']]];
+const TEMPS=[['Beef, pork, lamb steaks and roasts','145°F + 3 min rest'],['Ground beef and pork (burgers)','160°F'],['Chicken and turkey','165°F']];
+
+const $=s=>document.querySelector(s), main=$('#main');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lines=s=>String(s??'').split('\n').map(x=>x.trim()).filter(Boolean);
+const link=(u,t,c='')=>/^https:\/\//.test(u)?`<a class="${c}" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:'';
+let db=null,mine=[],canWrite=false,dbState='loading',query='',cat='All';
+const all=()=>[...mine,...BUILT];
+const route=()=>location.hash.slice(1)||'recipes';
+
+function status(){return dbState==='loading'?'Loading your saved recipes…':dbState==='off'?'Saving isn’t available in this view. Built-in recipes still work.':dbState==='slow'?'Can’t reach your saved recipes yet.':!canWrite?'View only. You can read recipes here.':''}
+function drawList(){
+  const q=query.toLowerCase();
+  const rows=all().filter(r=>(cat==='All'||r.cat===cat)&&(r.title+' '+r.cat+' '+r.ingredients).toLowerCase().includes(q));
+  $('#list').innerHTML=rows.map(r=>`<a class="card" href="#r-${esc(r.id)}"><div><h3>${esc(r.title)}</h3><span class="dim">${esc(r.cat)}${r.time?' · '+esc(r.time):''}${r.mine?' · Yours':''}</span></div><span class="temp">${esc(r.temp)}</span></a>`).join('')||'<p class="dim">No recipes match. Try another word, or add your own.</p>';
+  $('#status').textContent=status();$('#add').hidden=!canWrite;
+  const cats=['All',...new Set(all().map(r=>r.cat))];
+  const sel=$('#cat');sel.innerHTML=cats.map(c=>`<option>${esc(c)}</option>`).join('');sel.value=cats.includes(cat)?cat:'All';
+}
+function recipes(){
+  main.innerHTML=`<div class="bar"><input id="q" type="search" placeholder="Search recipes or ingredients" aria-label="Search recipes"><button id="add">Add recipe</button></div>
+  <select id="cat" aria-label="Category"></select><p class="dim" id="status"></p><div class="list" id="list"></div>
+  <h2>Safe meat temps</h2><div class="card"><table>${TEMPS.map(t=>`<tr><td>${t[0]}</td><td>${t[1]}</td></tr>`).join('')}</table><p class="dim">USDA minimums. Use an instant-read thermometer in the thickest part.</p></div>`;
+  $('#q').value=query;$('#q').oninput=e=>{query=e.target.value;drawList()};
+  $('#cat').onchange=e=>{cat=e.target.value;drawList()};
+  $('#add').onclick=()=>form();
+  drawList();
+}
+function detail(id){
+  const r=all().find(x=>x.id===id);
+  if(!r){main.innerHTML=`<p>${dbState==='loading'?'Loading…':'That recipe isn’t here.'}</p><a href="#recipes">All recipes</a>`;return}
+  main.innerHTML=`<p><a href="#recipes">‹ All recipes</a></p><h2>${esc(r.title)}</h2><p class="dim">${esc(r.cat)}${r.time?' · '+esc(r.time):''} <span class="temp">${esc(r.temp)}</span></p>
+  <div class="bar">${link(r.video,'Watch: '+(r.videoName||'video'),'btn')}${canWrite?`<button class="alt" id="edit">${r.mine?'Edit':'Save my version'}</button>`:''}${canWrite&&r.mine?'<button class="danger" id="del">Delete</button>':''}</div><p class="dim" id="msg" role="status"></p>
+  <div class="card"><h3>Ingredients</h3><ul class="check">${lines(r.ingredients).map(i=>`<li><label><input type="checkbox"><span>${esc(i)}</span></label></li>`).join('')}</ul></div>
+  <h3 style="margin-top:18px">Steps</h3><ol>${lines(r.steps).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${r.notes?`<div class="card"><h3>Notes</h3>${lines(r.notes).map(n=>`<p>${esc(n)}</p>`).join('')}</div>`:''}`;
+  if($('#edit'))$('#edit').onclick=()=>form(r);
+  const del=$('#del');
+  if(del)del.onclick=async()=>{
+    if(!del.dataset.sure){del.dataset.sure=1;del.textContent='Tap again to delete';return}
+    del.disabled=true;
+    try{await db.collection('recipes').doc(r.id).delete();location.hash='recipes'}catch(e){del.disabled=false;$('#msg').textContent='Couldn’t delete. Try again.'}
+  };
+}
+const FIELDS=[['title','Recipe name'],['cat','Category (Steak, Ribs, Sides…)'],['time','Total time'],['temp','Target temp'],['ingredients','Ingredients, one per line',6],['steps','Steps, one per line',7],['video','Video link (https://…)'],['notes','Notes',3]];
+let editing=false;
+function form(r){
+  editing=true;
+  const d=r||{};
+  main.innerHTML=`<h2>${r?(r.mine?'Edit recipe':'Your version'):'New recipe'}</h2><form id="f" novalidate>${FIELDS.map(([k,l,n])=>`<label class="f" for="f-${k}">${l}</label>${n?`<textarea id="f-${k}" rows="${n}">${esc(d[k])}</textarea>`:`<input id="f-${k}" value="${esc(d[k])}">`}`).join('')}
+  <p class="dim">Saved recipes stay in this browser.</p><p id="msg" role="alert" class="temp"></p><div class="bar"><button id="save">Save recipe</button><button type="button" class="alt" id="cancel">Cancel</button></div></form>`;
+  window.scrollTo(0,0);
+  $('#cancel').onclick=()=>{editing=false;render()};
+  $('#f').onsubmit=async e=>{
+    e.preventDefault();
+    const o={};FIELDS.forEach(([k])=>o[k]=$('#f-'+k).value.trim());
+    if(!o.title||!o.ingredients)return $('#msg').textContent='Add a name and at least one ingredient.';
+    if(o.video&&!o.video.startsWith('https://'))return $('#msg').textContent='Video link must start with https://';
+    o.cat=o.cat||'My recipes';o.videoName=o.video&&o.video===d.video?d.videoName||'':'';
+    $('#save').disabled=true;
+    try{
+      const col=db.collection('recipes'),ref=r&&r.mine?col.doc(r.id):col.doc();
+      await ref.set(o);
+      if(!mine.some(x=>x.id===ref.id))mine.unshift({...o,id:ref.id,mine:true});else mine=mine.map(x=>x.id===ref.id?{...o,id:ref.id,mine:true}:x);
+      editing=false;
+      if(location.hash==='#r-'+ref.id)render();else location.hash='r-'+ref.id;
+    }catch(err){$('#save').disabled=false;$('#msg').textContent=err.code==='quota_exceeded'?'Storage is full. Delete a recipe and try again.':'Couldn’t save. Your text is still here, so try again.'}
+  };
+}
+function videos(){
+  const cats=[...new Set(VIDEOS.map(v=>v[0]))];
+  main.innerHTML=cats.map(c=>`<h2>${c}</h2><div class="list">${VIDEOS.filter(v=>v[0]===c).map(v=>`<a class="card" href="${YT(v[3])}" target="_blank" rel="noopener"><div><h3>${v[1]}</h3><span class="dim">${v[2]}</span></div><span class="temp">▶</span></a>`).join('')}</div>`).join('');
+}
+function creators(){
+  main.innerHTML=`<h2>Follow on Instagram</h2><div class="list">${CREATORS.map(c=>`<div class="card"><h3>${c[0]}</h3><p>${c[2]}</p>${link('https://www.instagram.com/'+c[1]+'/','@'+c[1])}</div>`).join('')}</div>`;
+}
+function cleaning(){
+  main.innerHTML=CLEAN.map(([t,s])=>`<h2>${t}</h2><div class="card"><ul class="check">${s.map(x=>`<li><label><input type="checkbox"><span>${x}</span></label></li>`).join('')}</ul></div>`).join('');
+}
+function render(){
+  if(editing)return;
+  const h=route(),tab=h.startsWith('r-')?'recipes':h;
+  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  h.startsWith('r-')?detail(h.slice(2)):h==='videos'?videos():h==='creators'?creators():h==='cleaning'?cleaning():recipes();
+}
+let shown='';
+addEventListener('hashchange',()=>{editing=false;render();window.scrollTo(0,0)});
+render();
+(async()=>{
+  db=await window.claude?.use?.('db')??null;
+  if(!db){dbState='off';return refresh()}
+  const user=await window.claude.use('user');
+  canWrite=(await user?.can('data.write'))!==false;
+  const timer=setTimeout(()=>{dbState='slow';refresh()},10000);
+  db.collection('recipes').onSnapshot(s=>{
+    if(!s.metadata.fromCache){clearTimeout(timer);dbState='ok'}
+    mine=s.docs.map(d=>({...d.data(),id:d.id,mine:true}));refresh();
+  },()=>{clearTimeout(timer);dbState='off';canWrite=false;refresh()});
+})();
+// Redraw only what depends on saved data, so typing and ticked boxes survive updates
+function refresh(){
+  if(editing)return;
+  const h=route();
+  if(h==='recipes'&&$('#list'))drawList();
+  else if(h.startsWith('r-')){const k=JSON.stringify([h,canWrite,all().find(x=>x.id===h.slice(2)),dbState==='loading']);if(k!==shown){shown=k;render()}}
+}
+</script>
+
+<style>:root:root:root{color-scheme:dark;--bg:#15171c;--card:#1e2128;--fg:#e8e6e3;--dim:#9aa0ab;--line:#343945;--money:#f0a640;--on-money:#1a1a1a;--ember:#ff8a4c}</style></body></html>

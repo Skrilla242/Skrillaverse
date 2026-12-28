@@ -1,0 +1,44 @@
+/* Colors and components match the SkrillaKards site */
+:root{--bg:#15171c;--panel:#1e2128;--panel2:#262a33;--line:#343945;--text:#e8e6e3;--muted:#9aa0ab;--accent:#f0a640;--accent2:#d9822b;--accent-bg:#3a2f1c;--mono:"Cascadia Mono",Consolas,"DejaVu Sans Mono","Courier New",monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:14px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{flex:1;display:flex;flex-direction:column}
+a{color:var(--accent);text-decoration:none}
+em{font-style:normal;color:var(--accent)}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:calc(10px + env(safe-area-inset-top,0px)) 20px 10px;background:var(--panel);border-bottom:1px solid var(--line)}
+.brand{display:inline-flex;align-items:center;gap:10px;margin-right:12px;font-size:20px;font-weight:700;letter-spacing:.5px;color:var(--text)}
+.brand-logo{height:40px}
+.toplink{margin-left:auto}
+.tabs{display:flex;gap:4px;width:100%;overflow-x:auto;position:relative}
+.tabs a{color:var(--muted);padding:9px 14px;font-weight:600;white-space:nowrap;border-bottom:3px solid transparent}
+.tabs a:hover{color:var(--text)}
+.tabs a[aria-current]{color:var(--accent);border-bottom-color:var(--accent)}
+header{padding-bottom:0}
+.btn,button{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:7px 13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.btn:hover,button:hover{border-color:var(--accent2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#1a1a1a;font-weight:600}
+.wrap{width:100%;max-width:1140px;margin:0 auto;padding:0 20px}
+section{padding:48px 0;border-bottom:1px solid var(--line)}
+section:last-child{border-bottom:0}
+h1{margin:0 0 12px;font-size:36px;line-height:1.16}
+h2{margin:0;font-size:24px}
+.lead{margin:4px 0 22px;color:var(--muted)}
+.eyebrow{display:inline-block;font:11px var(--mono);text-transform:uppercase;letter-spacing:.8px;color:var(--accent);background:var(--accent-bg);border:1px solid var(--accent2);border-radius:4px;padding:2px 8px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.card:hover{border-color:var(--accent2)}
+.card h3{margin:0;font-size:18px}
+.card p{margin:0;color:var(--muted);flex:1}
+.card.empty{border-style:dashed}
+.badge{font:11px var(--mono);color:var(--accent);background:var(--accent-bg);border:1px solid var(--accent2);border-radius:4px;padding:2px 7px}
+a.card{color:var(--text)}
+.stat{width:100%;border-top:1px solid var(--line);padding-top:10px;font:12px var(--mono);color:var(--accent)}
+body.in-app{height:100vh;height:100dvh}
+body.in-app main{min-height:0}
+body.in-app footer{display:none}
+#viewer{flex:1;min-height:0;display:flex}
+#viewer iframe{flex:1;width:100%;height:100%;border:0}
+footer{padding:20px 0;border-top:1px solid var(--line);background:var(--panel);font-weight:700}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}h1{font-size:27px}section{padding:32px 0}header{padding-left:12px;padding-right:12px}}

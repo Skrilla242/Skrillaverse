@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkrillaInvestments</title>
+<style>
+:root{color-scheme:dark;--bg:#15171c;--panel:#1e2128;--panel2:#262a33;--line:#343945;--fg:#e8e6e3;--mut:#9aa0ab;--acc:#f0a640;--acc2:#d9822b;--tint:#3a2f1c;--buy:#4caf7a;--sell:#e0565b;--hold:#f0a640;--card:#1e2128}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%;overflow-x:hidden}
+a{color:var(--acc);text-decoration:none}a:hover{color:var(--acc2)}
+button,select,input,textarea{-webkit-tap-highlight-color:rgba(240,166,64,.2);touch-action:manipulation}
+/* header, as on the SkrillaKards site */
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 20px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{margin:0 12px 0 0;font-size:20px;font-weight:700;letter-spacing:.5px;white-space:nowrap;color:var(--fg)}.brand span{color:var(--acc)}
+nav.topnav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+nav.topnav a{color:var(--mut);padding:5px 10px;border-radius:6px;font-weight:500}nav.topnav a:hover{color:var(--fg);background:var(--panel2)}
+.spacer{flex:1}
+.page{max-width:1400px;margin:0 auto;padding:0 20px}
+.eyebrow{display:inline-block;font-family:"Cascadia Mono",Consolas,"DejaVu Sans Mono","Courier New",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--acc);background:var(--tint);border:1px solid var(--acc2);border-radius:4px;padding:2px 8px;margin-bottom:12px}
+.hero{padding:40px 0 28px;border-bottom:1px solid var(--line)}
+.hero h1{margin:0 0 12px;font-size:36px;line-height:1.16;letter-spacing:-.2px}.hero h1 span{color:var(--acc)}
+.hero p.lead{margin:0 0 20px;color:var(--mut);font-size:15px;max-width:680px}
+.hero-stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat-chip{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 12px;font-size:12px;color:var(--mut)}.stat-chip b{display:block;color:var(--fg);font-size:13px;margin-bottom:1px}
+section.blk{padding:28px 0;border-bottom:1px solid var(--line)}
+.section-head h2{margin:0 0 14px;font-size:24px;letter-spacing:.2px}.section-head h2 span{color:var(--acc)}
+.sub{color:var(--mut)}.small{font-size:12px;color:var(--mut)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px;display:grid;gap:10px}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+select,button,input[type=text],input[type=number],textarea{font:inherit;color:var(--fg);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:7px 13px;transition:border-color .15s,background .15s,color .15s}
+select:focus,button:focus-visible,input:focus{outline:2px solid var(--acc2);outline-offset:-1px}
+button{cursor:pointer;white-space:nowrap}button:hover{border-color:var(--acc2)}
+button.run{background:var(--acc);color:#1a1a1a;border-color:var(--acc);font-weight:600;padding:8px 20px}button.run:hover{background:var(--acc2);border-color:var(--acc2)}
+button:disabled{opacity:.5;cursor:default}
+button.on{background:var(--tint);border-color:var(--acc);color:var(--acc);font-weight:600}
+label{display:flex;gap:6px;align-items:center;color:var(--mut)}input[type=number]{width:80px}
+input[type=file]{color:var(--mut)}input[type=file]::file-selector-button{font:inherit;color:var(--fg);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:6px 12px;margin-right:10px;cursor:pointer}
+textarea{width:min(420px,100%);height:44px;resize:vertical}
+details summary{cursor:pointer;color:var(--acc)}
+.prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden;display:none}.prog>div{height:100%;width:0;background:var(--acc);transition:width .3s}
+.msg{color:var(--mut);font-size:13px;min-height:18px}.err{color:var(--sell)}
+.cards{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 16px;color:var(--mut);font-size:12px;transition:border-color .15s}.card:hover{border-color:var(--acc2)}
+.card b{font-size:20px;display:block;color:var(--fg)}.card .sub{display:block;font-size:12px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+#cnt{margin-left:auto;color:var(--mut);font-size:12px}
+.wrap{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;white-space:nowrap}th,td{padding:7px 12px;border-bottom:1px solid var(--line);text-align:right}
+th{position:sticky;top:0;background:var(--panel2);color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.4px;cursor:pointer;user-select:none;z-index:2}th:hover{color:var(--fg)}
+td.l,th.l{text-align:left}
+tbody tr.r{cursor:pointer}tbody tr.r:hover{background:var(--panel2)}
+td.why{white-space:normal;min-width:420px;text-align:left;color:var(--mut)}
+tr.detail td{white-space:normal;text-align:left;background:var(--panel2);color:var(--fg)}
+.strong-buy,.buy{color:var(--buy);font-weight:600}.strong-sell,.sell{color:var(--sell);font-weight:600}.hold{color:var(--hold);font-weight:600}
+.up{color:var(--buy);font-weight:600}.down{color:var(--sell);font-weight:600}
+thead tr.f th{background:var(--panel);padding:4px 5px;font-weight:400;top:33px;cursor:default;text-transform:none;letter-spacing:0}
+thead tr.f input,thead tr.f select{width:100%;min-width:64px;padding:3px 6px;font-size:12px}
+td.tk{cursor:help;font-weight:700;color:var(--acc);text-decoration:underline dotted}
+#pop{position:fixed;z-index:50;background:var(--panel);color:var(--fg);border:1px solid var(--acc2);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.55);padding:12px 14px;width:min(340px,92vw);font-size:13px;display:none;line-height:1.5}
+#pop h3{margin:0 0 4px;font-size:15px}#pop .k{color:var(--mut)}#pop a{color:var(--acc);font-weight:600}
+.empty{padding:40px;text-align:center;color:var(--mut);background:var(--panel);border:1px solid var(--line);border-radius:10px}.hide{display:none!important}
+footer{padding:22px 0 34px;color:var(--mut);font-size:12px}
+@media(max-width:700px){.hero h1{font-size:28px}header{padding:10px 14px}.page{padding:0 14px}}
+</style></head><body>
+<header id="siteHeader">
+  <span class="brand"><b>Skrilla</b><span>Investments</span></span>
+  <nav class="topnav" aria-label="Primary"><a href="#runsec">Run</a><a href="#results">Results</a></nav>
+  <div class="spacer"></div>
+  <span class="sub" id="upd">No analysis yet</span>
+</header>
+<main>
+<section class="hero"><div class="page">
+  <div class="eyebrow">Stock Screener &middot; Runs in your browser</div>
+  <h1>Know where every stock <span>stands</span></h1>
+  <p class="lead">Choose your tickers CSV and press <b>Run analysis</b>. See each stock's 5-year range, today's move, street ratings from Goldman Sachs, Morgan Stanley, JPMorgan and Bank of America, and optional Buy/Sell screens from price history. Your files are read in your browser and never uploaded.</p>
+  <div class="hero-stats">
+    <div class="stat-chip"><b>Range view</b>Day &amp; 5-year range, change</div>
+    <div class="stat-chip"><b>Street ratings</b>Consensus &middot; 4 major firms</div>
+    <div class="stat-chip"><b>Buy / Sell screen</b>Short &amp; long term, from history</div>
+  </div>
+</div></section>
+<section class="blk" id="runsec"><div class="page">
+<div class="section-head"><h2>Run your <span>analysis</span></h2></div>
+<div class="panel">
+ <div class="row">
+  <button class="run" id="run">Run analysis</button><button id="stop" disabled>Stop</button>
+  <label>CSV file(s) <input type="file" id="files" accept=".csv,text/csv" multiple></label>
+  <button id="demo">Try demo data</button>
+  <button id="csv" disabled>Download CSV</button>
+  <button id="clear">Clear saved data</button>
+ </div>
+ <div class="small" id="fileinfo">No file chosen yet.</div>
+ <div class="small"><b>Range view:</b> choose your tickers CSV and press <b>Run analysis</b>. <b>Buy/Sell ratings:</b> choose a price-history CSV together with it. Analyst ratings are built in and need no file.</div>
+ <details><summary>Optional: build a price-history file for Buy/Sell ratings</summary>
+  <p class="small">Your tickers file has no price history, so trends and RSI can't be computed from it. This builds a History.csv of GOOGLEFINANCE formulas for the tickers in your file. Import it into a Google Sheet as a new tab named History, wait for it to load, download that tab (File, Download, CSV), then choose the downloaded file here together with your tickers file.</p>
+  <div class="row"><label>Tickers per file <input type="number" id="chunk" value="100" min="20" max="400"></label>
+  <label><input type="checkbox" id="s5y" checked> Include 5-year low/high</label>
+  <button id="build">Build the History file</button></div>
+ </details>
+ <div class="prog" id="prog"><div id="pb"></div></div><div class="msg" id="msg"></div>
+</div>
+
+</div></section>
+<section class="blk"><div class="page">
+<div id="results" class="hide">
+ <div class="cards" id="cards"></div>
+ <div class="bar">
+  <button id="tShort" class="on">Quick earnings (short-term)</button><button id="tLong">Long-term</button><button id="tSnap" class="hide">Range view (your file's columns)</button>
+  <input type="text" id="q" placeholder="Search ticker or company"><select id="sec"></select><select id="idx"></select><select id="rt"></select><button id="clr">Clear filters</button><span id="cnt"></span>
+ </div>
+ <div class="wrap"><table><thead id="h"></thead><tbody id="b"></tbody></table></div>
+</div>
+<div id="pop"></div>
+<div class="empty" id="empty">Choose your CSV file above and press <b>Run analysis</b>. Try <b>Demo data</b> first to see how the results look.</div>
+
+</div></section>
+</main>
+<footer><div class="page">SkrillaInvestments &middot; Not financial advice and not a prediction of returns &middot; Analyst ratings are a dated snapshot, check Ratings As Of</div></footer>
+<script>
+/* ===================== CORE (no DOM access) ===================== */
+const LEVELS=['Strong Sell','Sell','Hold','Buy','Strong Buy'];
+const isN=x=>x!==null&&x!==undefined&&!Number.isNaN(x);
+const scale=(x,lo,hi)=>isN(x)?Math.min(1,Math.max(0,(x-lo)/(hi-lo))):NaN;
+const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const median=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+const maxOf=a=>{let m=-Infinity;for(const x of a)if(x>m)m=x;return m};
+const minOf=a=>{let m=Infinity;for(const x of a)if(x<m)m=x;return m};
+const r1=x=>Math.round(x*10)/10;
+const pctS=x=>(x>=0?'+':'-')+Math.abs(Math.round(x*100))+'%';
+const pct0=x=>Math.round(x*100)+'%';
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+function wscore(parts){let num=0,den=0;for(const [w,v] of parts){if(!isN(v))continue;num+=w*v;den+=w}return den?100*num/den:50}
+function rate(s,cap){let i=s>=75?4:s>=60?3:s>=45?2:s>=30?1:0;if(cap)i=Math.min(i,LEVELS.indexOf(cap));return LEVELS[i]}
+
+function rsi14(c){
+  const a=1/14;let up=null,dn=null;
+  for(let i=1;i<c.length;i++){const d=c[i]-c[i-1],g=Math.max(d,0),l=Math.max(-d,0);
+    up=up===null?g:up*(1-a)+a*g;dn=dn===null?l:dn*(1-a)+a*l}
+  return dn===0?100:100-100/(1+up/dn);
+}
+/* bars: {h:[],l:[],c:[],v:[]} oldest -> newest. Needs >= 221 days (200-day average + its 21-day slope).
+   With under 253 days, 12-month figures use however much history exists (about 11-12 months on a free plan). */
+function technicals(b){
+  const c=b.c,n=c.length;if(n<221)return null;
+  const p=c[n-1],h52=b.h.slice(-252),l52=b.l.slice(-252);
+  const hi52=maxOf(h52),lo52=minOf(l52),hi2y=maxOf(b.h),lo2y=minOf(b.l);
+  const sma=k=>mean(c.slice(-k));
+  const sma200=sma(200),sma200prev=mean(c.slice(n-221,n-21));
+  const ret=k=>p/c[n-1-Math.min(k,n-1)]-1;
+  const dr=[];for(let i=1;i<n;i++)dr.push(c[i]/c[i-1]-1);
+  const last=dr.slice(-63),mu=mean(last);
+  const sd=Math.sqrt(last.reduce((s,x)=>s+(x-mu)**2,0)/(last.length-1));
+  const v50=mean(b.v.slice(-50));
+  return {bars:n,price:p,hi52,lo52,hi2y,lo2y,pos52:hi52>lo52?(p-lo52)/(hi52-lo52):0.5,
+    from_high:p/hi52-1,from_low:p/lo52-1,sma20:sma(20),sma50:sma(50),sma200,
+    sma200_slope:sma200/sma200prev-1,r5:ret(5),r21:ret(21),r63:ret(63),r126:ret(126),r252:ret(252),
+    r252_skip:c[n-22]/c[Math.max(0,n-253)]-1,rsi:rsi14(c),vol:sd*Math.sqrt(252),
+    volratio:v50>0?mean(b.v.slice(-5))/v50:1};
+}
+function shortTerm(m,sec){
+  const rsiFit=Math.max(0,1-Math.abs(m.rsi-58)/32);
+  const base=scale(m.volratio,0.8,1.8);
+  const volFit=m.r5>=0?base:0.5-0.5*base;
+  const parts=[[10,m.price>m.sma20?1:0],[8,m.sma20>m.sma50?1:0],[7,m.price>m.sma50?1:0],
+    [13,scale(m.r21,-0.05,0.15)],[12,scale(m.r63,-0.10,0.30)],[15,rsiFit],[10,volFit],
+    [15,scale(m.pos52,0.55,0.98)],[10,sec]];
+  const score=wscore(parts);let cap=null;
+  if(m.rsi>78)cap='Hold';
+  if(m.price<m.sma50&&m.price<m.sma200)cap='Hold';
+  const why=[];
+  if(m.price>m.sma20&&m.sma20>m.sma50)why.push('price above rising 20/50-day averages');
+  else if(m.price<m.sma50)why.push('below 50-day average');
+  why.push(`${pctS(m.r21)} 1M, ${pctS(m.r63)} 3M`);
+  if(m.rsi>70)why.push(`RSI ${Math.round(m.rsi)} overbought`);else if(m.rsi<30)why.push(`RSI ${Math.round(m.rsi)} oversold`);
+  if(m.pos52>0.9)why.push('near 52-week high');
+  if(m.volratio>1.5)why.push(`volume ${m.volratio.toFixed(1)}x normal`);
+  if(sec>=0.75)why.push('strong industry group');else if(sec<=0.25)why.push('weak industry group');
+  return {score,cap,why:why.join('; ')};
+}
+function longTerm(m,sec,f){
+  const dd=m.from_high;
+  const entry=(dd>=-0.25&&dd<=-0.05)?1:(dd>-0.05?0.7:scale(dd,-0.6,-0.25));
+  const parts=[[8,m.price>m.sma200?1:0],[6,m.sma50>m.sma200?1:0],[6,scale(m.sma200_slope,-0.02,0.08)],
+    [15,scale(m.r252_skip,-0.10,0.40)],[10,entry],[10,1-scale(m.vol,0.20,0.60)],[10,sec]];
+  const why=[];
+  if(m.sma50>m.sma200&&m.price>m.sma200)why.push('uptrend (above 200-day, golden-cross state)');
+  else if(m.sma50<m.sma200)why.push('death-cross state');
+  why.push(`${pctS(m.r252)} ${m.bars<253?'~12M':'12M'}, ${pct0(dd)} from 52w high`);
+  why.push(`volatility ${pct0(m.vol)}`);
+  let cap=(m.sma50<m.sma200&&m.price<m.sma200)?'Hold':null;
+  const hasVal=f&&(isN(f.pe)||isN(f.eps));
+  if(hasVal){
+    const pe=f.pe,eps=f.eps;
+    const peFit=!isN(pe)?((isN(eps)&&eps<=0)?0.2:NaN):(pe<=0?0.2:pe<=25?1:1-scale(pe,25,60));
+    const epsFit=isN(eps)?(eps>0?1:0):NaN;
+    const mcapFit=(isN(f.mcap)&&f.mcap>0)?scale(Math.log10(f.mcap),9,12):NaN;
+    parts.push([6,peFit],[4,epsFit],[2,mcapFit]);
+    if(isN(pe)&&pe>0)why.push(`P/E ${pe.toFixed(1)}`+(pe>40?' (expensive)':pe<15?' (cheap)':''));
+    if(isN(eps))why.push(eps>0?`EPS ${eps.toFixed(2)}`:'loss-making (EPS '+eps.toFixed(2)+')');
+    if(isN(f.beta))why.push(`beta ${f.beta.toFixed(2)}`);
+    why.push('valuation data only, no growth data');
+    const profitable=isN(eps)&&eps>0&&isN(pe)&&pe>0;
+    if(!profitable&&cap===null)cap='Buy';
+  }else{
+    if(cap===null)cap='Buy';           // no fundamentals -> never "Strong Buy"
+    why.push('technical-only (no fundamentals)');
+  }
+  return {score:wscore(parts),cap,why:why.join('; ')};
+}
+function groupRank(items,key){
+  const g={};for(const it of items){const k=it[key];if(!k)continue;(g[k]=g[k]||[]).push(0.5*it.m.r63+0.5*it.m.r126)}
+  const stat=Object.entries(g).filter(([,v])=>v.length>=3).map(([k,v])=>[k,median(v)]);
+  const out={},n=stat.length;
+  for(const [k,v] of stat){let less=0,eq=0;for(const [,w] of stat){if(w<v)less++;else if(w===v)eq++}out[k]=(less+(eq+1)/2)/n}
+  return out;
+}
+/* meta: {ticker:{name,sector,industry,index}}  bars: {ticker:{h,l,c,v,asof}} */
+function analyze(meta,bars){
+  const items=[];
+  for(const t in bars){const m=technicals(bars[t]);if(!m)continue;const mm=meta[t]||{};
+    items.push({t,m,sector:mm.sector||null,industry:mm.industry||null,name:mm.name||'',index:mm.index||'',asof:bars[t].asof||'',f:bars[t].f||null})}
+  const sr=groupRank(items,'sector'),ir=groupRank(items,'industry');
+  const rows=items.map(it=>{
+    let s=it.industry&&ir[it.industry]!==undefined?ir[it.industry]:(it.sector&&sr[it.sector]!==undefined?sr[it.sector]:0.5);
+    const st=shortTerm(it.m,s),lt=longTerm(it.m,s,it.f),m=it.m;
+    return {Ticker:it.t,Name:it.name,Index:it.index,Sector:it.sector||'Unclassified',Industry:it.industry||'',
+      Price:Math.round(m.price*100)/100,Low52:Math.round(m.lo52*100)/100,High52:Math.round(m.hi52*100)/100,
+      LowRange:Math.round(m.lo2y*100)/100,HighRange:Math.round(m.hi2y*100)/100,
+      PctFromHigh:r1(m.from_high*100),PctFromLow:r1(m.from_low*100),
+      Ret1M:r1(m.r21*100),Ret3M:r1(m.r63*100),Ret6M:r1(m.r126*100),Ret12M:r1(m.r252*100),
+      RSI:Math.round(m.rsi),Volatility:Math.round(m.vol*100),IndustryStrength:Math.round(s*100),
+      AsOf:it.asof,Days:m.bars,
+      PE:it.f&&isN(it.f.pe)?r1(it.f.pe):'',EPS:it.f&&isN(it.f.eps)?Math.round(it.f.eps*100)/100:'',Beta:it.f&&isN(it.f.beta)?Math.round(it.f.beta*100)/100:'',MktCapB:it.f&&isN(it.f.mcap)?Math.round(it.f.mcap/1e7)/100:'',
+      Low5Y:it.f&&it.f.lo5>0?Math.round(it.f.lo5*100)/100:'',High5Y:it.f&&it.f.hi5>0?Math.round(it.f.hi5*100)/100:'',
+      ShortScore:r1(st.score),ShortRating:rate(st.score,st.cap),ShortWhy:st.why,
+      LongScore:r1(lt.score),LongRating:rate(lt.score,lt.cap),LongWhy:lt.why};
+  });
+  return rows.sort((a,b)=>b.LongScore-a.LongScore);
+}
+
+/* ---------- universe from Wikipedia ---------- */
+async function wikiDoc(page){
+  const u=`https://en.wikipedia.org/w/api.php?action=parse&page=${page}&prop=text&format=json&formatversion=2&origin=*`;
+  const r=await fetch(u);if(!r.ok)throw new Error('Wikipedia HTTP '+r.status);
+  const j=await r.json();if(!j.parse)throw new Error('Wikipedia returned no page for '+page);
+  return new DOMParser().parseFromString(j.parse.text,'text/html');
+}
+function findTable(doc,needles){
+  for(const t of doc.querySelectorAll('table')){
+    const heads=[...t.querySelectorAll('tr:first-child th, thead th')].map(h=>h.textContent.replace(/\[.*?\]/g,'').trim());
+    if(needles.every(n=>heads.includes(n)))return {t,heads};
+  }return null;
+}
+function tableRows(found){
+  const out=[];for(const tr of found.t.querySelectorAll('tr')){
+    const cells=[...tr.querySelectorAll('td')];if(!cells.length)continue;
+    const o={};found.heads.forEach((h,i)=>{if(cells[i])o[h]=cells[i].textContent.replace(/\[.*?\]/g,'').trim()});out.push(o)}
+  return out;
+}
+const cleanSym=s=>String(s||'').trim().split(/[\s:]/).pop().toUpperCase().replace(/\./g,'-').replace(/[^A-Z0-9-]/g,'');
+async function loadUniverse(sel,custom,onNote){
+  const meta={},order=[];
+  const add=(t,name,sector,industry,idx)=>{t=cleanSym(t);if(!t)return;
+    if(!meta[t]){meta[t]={name:name||'',sector:null,industry:null,idx:[]};order.push(t)}
+    const e=meta[t];if(sector&&!e.sector)e.sector=sector;if(industry&&!e.industry)e.industry=industry;
+    if(!e.name&&name)e.name=name;if(idx&&!e.idx.includes(idx))e.idx.push(idx)};
+  const jobs=[];
+  if(sel.spx)jobs.push(['S&P 500','List_of_S%26P_500_companies',['Symbol','Security'],r=>add(r['Symbol'],r['Security'],r['GICS Sector'],r['GICS Sub-Industry'],'S&P 500')]);
+  if(sel.dow)jobs.push(['Dow 30','Dow_Jones_Industrial_Average',['Symbol','Company'],r=>add(r['Symbol'],r['Company'],null,null,'Dow 30')]);
+  if(sel.ndx)jobs.push(['Nasdaq-100','Nasdaq-100',['Ticker','Company'],r=>add(r['Ticker'],r['Company'],r['GICS Sector'],r['GICS Sub-Industry'],'Nasdaq-100')]);
+  for(const [label,page,needles,fn] of jobs){
+    try{const d=await wikiDoc(page);const f=findTable(d,needles);if(!f)throw new Error('table not found');
+      const rows=tableRows(f);rows.forEach(fn);onNote&&onNote(`${label}: ${rows.length} tickers`)}
+    catch(e){onNote&&onNote(`Could not load ${label} (${e.message})`,true)}
+  }
+  for(const t of (custom||'').split(/[\s,;]+/))add(t,'',null,null,'Custom');
+  // Dow / custom first, then Nasdaq-100, then the rest: matters because credits are limited
+  const rank=t=>meta[t].idx.includes('Dow 30')||meta[t].idx.includes('Custom')?0:meta[t].idx.includes('Nasdaq-100')?1:2;
+  order.sort((a,b)=>rank(a)-rank(b));
+  const out={};for(const t of order)out[t]={name:meta[t].name,sector:meta[t].sector,industry:meta[t].industry,index:meta[t].idx.join(', ')};
+  return {meta:out,order};
+}
+
+/* ---------- fetch helpers ---------- */
+async function timedFetch(url,ms=20000,opts={}){
+  const ac=new AbortController(),id=setTimeout(()=>ac.abort(),ms);
+  try{return await fetch(url,{...opts,signal:ac.signal})}
+  catch(e){throw new Error(e.name==='AbortError'?'timed out':'blocked or unreachable (CORS or network)')}
+  finally{clearTimeout(id)}
+}
+const q4=x=>Math.round(x*1e4)/1e4;
+/* ---------- CSV files (tickers table, optional price history) ---------- */
+const BLOCK=7;                      // columns per ticker: 6 for the history array + 1 spacer
+const HIST_DAYS=420;                // calendar days of history requested (about 289 trading days)
+function csvCell(s){s=String(s);return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
+/* One CSV per chunk. items: tickers or {t,ex}. Row 1: label + quote formulas (+ optional 5-year low/high). Row 2: the history formula, which spills below it. */
+function buildSheetCsvs(items,chunk,with5y,base='History'){
+  const list=items.map(x=>typeof x==='string'?{t:x,ex:''}:x),files=[];
+  for(let i=0;i<list.length;i+=chunk){
+    const part=list.slice(i,i+chunk),r0=[],r1=[];
+    for(const it of part){
+      const g=(it.ex?it.ex+':':'')+it.t.replace(/-/g,'.');
+      const y5=(agg,attr)=>with5y?`=IFERROR(${agg}(INDEX(GOOGLEFINANCE("${g}","${attr}",TODAY()-1825,TODAY(),"DAILY"),,2)),"")`:'';
+      r0.push(it.t,`=GOOGLEFINANCE("${g}","pe")`,`=GOOGLEFINANCE("${g}","eps")`,`=GOOGLEFINANCE("${g}","beta")`,`=GOOGLEFINANCE("${g}","marketcap")`,y5('MIN','low'),y5('MAX','high'));
+      r1.push(`=GOOGLEFINANCE("${g}","all",TODAY()-${HIST_DAYS},TODAY(),"DAILY")`,'','','','','','');
+    }
+    const n=files.length+1;
+    files.push({name:`${base}${n===1?'':n}.csv`,tickers:part.map(x=>x.t),text:r0.map(csvCell).join(',')+'\n'+r1.map(csvCell).join(',')+'\n'});
+  }
+  return files;
+}
+/* A plain ticker table (header "Ticker" or "Symbol"; values like NASDAQ:AAPL or AAPL). Returns [{t,ex}] without duplicates, or null. */
+function parseTickerTable(text){
+  const rows=parseCsv(text);let hi=-1,col=-1;
+  for(let r=0;r<Math.min(rows.length,5)&&hi<0;r++)rows[r].forEach((c,i)=>{if(hi<0&&/^(ticker|symbol)s?$/i.test(String(c).trim())){hi=r;col=i}});
+  if(hi<0)return null;
+  const seen=new Set(),out=[];
+  for(let r=hi+1;r<rows.length;r++){
+    const raw=String(rows[r][col]||'').trim();if(!raw)continue;
+    const ex=raw.includes(':')?raw.split(':')[0].trim().toUpperCase().replace(/[^A-Z]/g,''):'';
+    const t=cleanSym(raw);if(!t||seen.has(t))continue;seen.add(t);out.push({t,ex});
+  }
+  return out.length?out:null;
+}
+/* The user's own ticker tab: Ticker, Current Price, Daily Low/High, 5 Year Low/High. Returns [{t,ex,p,dl,dh,l5,h5}] or null. */
+function parseSnapshot(text){
+  const rows=parseCsv(text);let hi=-1;
+  for(let r=0;r<Math.min(rows.length,5)&&hi<0;r++)if(rows[r].some(x=>/^(ticker|symbols?)$/i.test(String(x).trim())))hi=r;
+  if(hi<0)return null;
+  const head=rows[hi].map(x=>String(x).trim().toLowerCase());
+  const find=(...res)=>head.findIndex(x=>res.some(re=>re.test(x)));
+  const ci={t:find(/^(ticker|symbols?)$/),p:find(/^(current |last )?price$/,/^last/,/^close/),dl:find(/^(daily|day)\s*l/),dh:find(/^(daily|day)\s*h/),l5:find(/^(5|five)\s*-?\s*(year|yr|y).*low/),h5:find(/^(5|five)\s*-?\s*(year|yr|y).*high/),
+    pc:find(/^(prev(ious)?|yesterday'?s?|last)\s*(day'?s?\s*)?close$/,/^close\s*yesterday$/,/^closeyest$/),chg:find(/^(price\s*)?change$/,/^(daily\s*)?change\s*\$?$/)};
+  if(ci.p<0)return null;
+  const seen=new Set(),out=[];
+  for(let r=hi+1;r<rows.length;r++){
+    const raw=String(rows[r][ci.t]||'').trim();if(!raw)continue;
+    const t=cleanSym(raw);if(!t||seen.has(t))continue;
+    const p=num(rows[r][ci.p]);if(!(p>0))continue;
+    seen.add(t);
+    out.push({t,ex:raw.includes(':')?raw.split(':')[0].trim().toUpperCase():'',p,dl:ci.dl<0?NaN:num(rows[r][ci.dl]),dh:ci.dh<0?NaN:num(rows[r][ci.dh]),l5:ci.l5<0?NaN:num(rows[r][ci.l5]),h5:ci.h5<0?NaN:num(rows[r][ci.h5]),pc:ci.pc<0?NaN:num(rows[r][ci.pc]),chg:ci.chg<0?NaN:num(rows[r][ci.chg])});
+  }
+  return out.length?out:null;
+}
+/* Range view: the sheet's own columns first (same names, same order), then metrics calculated from them. No trend or momentum, so no Buy/Sell. */
+function snapshotRows(items,meta){
+  const R=(v,d)=>{const k=Math.pow(10,d==null?1:d);return Math.round(v*k)/k};
+  return items.map(it=>{
+    const m=(meta&&meta[it.t])||{},p=it.p;
+    const have5=it.l5>0&&it.h5>it.l5,haveD=it.dl>0&&it.dh>=it.dl;
+    const pos5=have5?(p-it.l5)/(it.h5-it.l5):NaN;
+    const dpos=(haveD&&it.dh>it.dl)?(p-it.dl)/(it.dh-it.dl):NaN;
+    const up=have5?(it.h5/p-1)*100:NaN,down=have5?(it.l5/p-1)*100:NaN;
+    let zone='No 5-year range',why=[],flag='';
+    if(have5){
+      zone=pos5>=0.9?'Near 5-year high':pos5>=0.7?'Upper range':pos5>=0.3?'Mid-range':pos5>=0.1?'Lower range':'Near 5-year low';
+      why.push(p>=it.h5?'at or above its 5-year high':`${Math.abs(Math.round((p/it.h5-1)*100))}% below its 5-year high`);
+      why.push(`${Math.round((p/it.l5-1)*100)}% above its 5-year low`);
+      if(p>=it.h5)flag='At 5Y high';else if(p<=it.l5*1.05)flag='Near 5Y low';
+    }
+    if(isN(dpos))why.push(`today ${Math.round(dpos*100)}% of the way up the day's range`);
+    const rr=have5&&down<0?Math.min(99,up/Math.abs(down)):NaN;
+    const info=INFO[it.t]||[],prev=it.pc>0?it.pc:(isFinite(it.chg)?p-it.chg:NaN),chg=prev>0?p-prev:NaN;
+    return {Ticker:it.t,Index:it.ex||info[1]||'',Name:m.name||info[0]||'','Current Price':R(p,2),'Prev Close':prev>0?R(prev,2):'',Change:isFinite(chg)?R(chg,2):'','Change %':isFinite(chg)?R(chg/prev*100,2):'','Daily Low':haveD?it.dl:'','Daily High':haveD?it.dh:'','5 Year Low':have5?it.l5:'','5 Year High':have5?it.h5:'',
+      'Day Range %':haveD?R((it.dh/it.dl-1)*100,2):'','Day Position %':isN(dpos)?Math.round(dpos*100):'',
+      '% Off 5Y High':have5?R((p/it.h5-1)*100):'','% Above 5Y Low':have5?R((p/it.l5-1)*100):'','5Y Position %':have5?Math.round(pos5*100):'',
+      'Upside to 5Y High %':have5?R(up):'','Downside to 5Y Low %':have5?R(down):'','Reward/Risk':isN(rr)?R(rr,2):'','5Y High/Low x':have5?R(it.h5/it.l5,2):'',
+      Zone:zone,Flag:flag,ZoneWhy:why.join('; '),Sector:m.sector||info[2]||'Unclassified',Lists:(m.index?m.index+', ':'')+'My file'};
+  });
+}
+/* Analyst ratings file: Ticker,Firm,Rating,Target,Date[,Source,Buy,Hold,Sell]. Firm 'Consensus' = the street consensus. */
+/* Built-in analyst ratings snapshot (public rating pages, collected 2026-12-26; consensus dates are in the Ratings As Of column). Edit or replace this block to refresh. */
+const BUILTIN_RATINGS_CSV=`Ticker,Firm,Rating,Target,Date,Source,Buy,Hold,Sell
+AAPL,Consensus,Buy,350.33,2026-12-21,,26,12,6
+AAPL,Bank of America,Buy,370,2026-10-19,,,,
+AAPL,Morgan Stanley,Buy,355,2026-10-21,,,,
+AMGN,Consensus,Hold,397.32,2026-10-23,,12,17,5
+AMGN,Bank of America,Sell,347,2026-12-02,,,,
+AMZN,Consensus,Strong Buy,327.2,2026-12-21,,60,3,0
+AMZN,Bank of America,Buy,320,2026-10-26,,,,
+AXP,Consensus,Buy,364.29,2026-12-21,,15,14,0
+AXP,Bank of America,Buy,,2026-09-14,,,,
+BA,Consensus,Strong Buy,233.07,2026-12-09,,25,3,0
+BA,Bank of America,Buy,235,2026-12-01,,,,
+CAT,Consensus,Buy,756.79,2026-12-24,,8,7,0
+CAT,Bank of America,Buy,746,2026-11-18,,,,
+CAT,JPMorgan,Buy,1000,2026-12-01,,,,
+CAT,Morgan Stanley,Hold,675,2026-11-18,,,,
+CRM,Consensus,Buy,240.59,2026-12-18,,40,12,2
+CRM,Morgan Stanley,Hold,235,2026-10-21,,,,
+CSCO,Consensus,Buy,129.04,2026-11-24,,19,9,0
+CSCO,JPMorgan,Buy,150,2026-08-17,,,,
+CSCO,Morgan Stanley,Buy,135,2026-10-15,,,,
+CVX,Consensus,Buy,242.56,2026-12-23,,13,6,0
+CVX,Bank of America,Buy,,2026-09-03,,,,
+CVX,Goldman Sachs,Buy,240,2026-09-16,,,,
+DIS,Consensus,Buy,139.9,2026-12-23,,28,4,1
+DIS,Bank of America,Buy,125,2026-09-29,,,,
+DIS,JPMorgan,Buy,137,2026-09-30,,,,
+GOOGL,Consensus,Strong Buy,428.07,2026-09-14,,58,5,0
+GOOGL,Bank of America,Buy,,2026-09-14,,,,
+GOOGL,Morgan Stanley,Buy,400,2026-08-25,,,,
+GS,Consensus,Buy,1014,2026-12-08,,10,15,1
+GS,Bank of America,Buy,1050,2026-12-04,,,,
+GS,Morgan Stanley,Hold,966,2026-12-04,,,,
+HD,Consensus,Buy,375.19,2026-12-08,,22,14,0
+HON,Consensus,Buy,253.48,2026-10-26,,14,9,1
+HON,Bank of America,Hold,265,2026-09-25,,,,
+HON,JPMorgan,Buy,240,2026-10-09,,,,
+HON,Morgan Stanley,Hold,250,2026-10-20,,,,
+IBM,Consensus,Buy,276.35,2026-12-24,,13,11,2
+IBM,Bank of America,Buy,280,2026-10-15,,,,
+IBM,JPMorgan,Buy,250,2026-10-16,,,,
+IBM,Morgan Stanley,Hold,190,2026-10-15,,,,
+JNJ,Consensus,Buy,296.18,2026-12-23,,11,4,0
+JNJ,Bank of America,Hold,292,2026-11-18,,,,
+JNJ,Goldman Sachs,Buy,282,2026-12-04,,,,
+JNJ,JPMorgan,Hold,300,2026-11-20,,,,
+JNJ,Morgan Stanley,Buy,292,2026-12-02,,,,
+JPM,Consensus,Buy,369.41,2026-12-24,,11,9,0
+JPM,Bank of America,Buy,400,2026-11-20,,,,
+JPM,Morgan Stanley,Hold,377,2026-11-18,,,,
+KO,Consensus,Buy,97.75,2026-11-03,,20,4,1
+KO,Bank of America,Buy,100,2026-10-09,,,,
+MCD,Consensus,Buy,298.7,2026-12-17,,17,17,1
+MCD,Bank of America,Hold,343,2026-10-08,,,,
+MCD,JPMorgan,Buy,250,2026-09-29,,,,
+MCD,Morgan Stanley,Hold,297,2026-09-28,,,,
+MMM,Consensus,Buy,198.90,2026-12-24,,5,6,1
+MMM,Bank of America,Buy,200,2026-12-17,,,,
+MMM,JPMorgan,Buy,185,2026-10-09,,,,
+MMM,Morgan Stanley,Hold,189,2026-10-20,,,,
+MRK,Consensus,Buy,161.53,2026-11-19,,19,9,0
+MRK,Bank of America,Buy,165,2026-12-01,,,,
+MRK,Morgan Stanley,Buy,174,2026-12-10,,,,
+MSFT,Consensus,Strong Buy,634.14,2026-12-18,,55,3,0
+MSFT,Bank of America,Buy,600,2026-10-23,,,,
+MSFT,Morgan Stanley,Buy,600,2026-10-26,,,,
+NKE,Consensus,Hold,35.41,2026-12-24,,10,24,10
+NKE,Bank of America,Sell,24,2026-10-09,,,,
+NVDA,Consensus,Buy,233.39,2026-12-21,,51,12,2
+NVDA,Bank of America,Buy,180,2026-12-15,,,,
+NVDA,Morgan Stanley,Buy,260,2026-12-15,,,,
+PG,Consensus,Buy,173.30,2026-10-26,,14,11,0
+PG,Bank of America,Buy,205,2026-12-18,,,,
+SHW,Consensus,Buy,383.13,2026-10-19,,15,14,0
+SHW,Goldman Sachs,Buy,420,2026-09-22,,,,
+TRV,Consensus,Hold,376.54,2026-10-26,,6,17,6
+TRV,JPMorgan,Hold,379,2026-10-20,,,,
+TRV,Morgan Stanley,Sell,350,2026-10-23,,,,
+UNH,Consensus,Buy,473.69,2026-11-24,,23,4,0
+UNH,Goldman Sachs,Buy,490,2026-10-02,,,,
+V,Consensus,Strong Buy,456.24,2026-12-04,,37,4,1
+V,Bank of America,Buy,500,2026-12-11,,,,
+WMT,Consensus,Buy,136.8,2026-12-18,,38,5,1
+WMT,Bank of America,Buy,126,2026-10-19,,,,
+WMT,Morgan Stanley,Buy,125,2026-10-21,,,,
+`;
+/* Company, exchange and sector for the starter list: used when the Wikipedia lookup is unavailable. */
+const INFO={AAPL:['Apple','NASDAQ','Information Technology'],AMGN:['Amgen','NASDAQ','Health Care'],AMZN:['Amazon','NASDAQ','Consumer Discretionary'],CSCO:['Cisco','NASDAQ','Information Technology'],GOOGL:['Alphabet','NASDAQ','Communication Services'],HON:['Honeywell','NASDAQ','Industrials'],MSFT:['Microsoft','NASDAQ','Information Technology'],NVDA:['Nvidia','NASDAQ','Information Technology'],WMT:['Walmart','NASDAQ','Consumer Staples'],
+AXP:['American Express','NYSE','Financials'],BA:['Boeing','NYSE','Industrials'],CAT:['Caterpillar','NYSE','Industrials'],CRM:['Salesforce','NYSE','Information Technology'],CVX:['Chevron','NYSE','Energy'],DIS:['Walt Disney','NYSE','Communication Services'],GS:['Goldman Sachs','NYSE','Financials'],HD:['Home Depot','NYSE','Consumer Discretionary'],IBM:['IBM','NYSE','Information Technology'],JNJ:['Johnson & Johnson','NYSE','Health Care'],JPM:['JPMorgan Chase','NYSE','Financials'],KO:['Coca-Cola','NYSE','Consumer Staples'],MCD:["McDonald's",'NYSE','Consumer Discretionary'],MMM:['3M','NYSE','Industrials'],MRK:['Merck','NYSE','Health Care'],NKE:['Nike','NYSE','Consumer Discretionary'],PG:['Procter & Gamble','NYSE','Consumer Staples'],SHW:['Sherwin-Williams','NYSE','Materials'],TRV:['Travelers','NYSE','Financials'],UNH:['UnitedHealth Group','NYSE','Health Care'],V:['Visa','NYSE','Financials']};
+const FIRMS=['Goldman Sachs','Morgan Stanley','JPMorgan','Bank of America'];
+function parseRatings(text){
+  const rows=parseCsv(text);if(rows.length<2)return null;
+  const head=rows[0].map(x=>String(x).trim().toLowerCase());
+  const ix=n=>head.indexOf(n);
+  if(ix('ticker')<0||ix('firm')<0||ix('rating')<0)return null;
+  const out={};
+  for(let r=1;r<rows.length;r++){
+    const g=n=>ix(n)<0?'':String(rows[r][ix(n)]||'').trim();
+    const t=cleanSym(g('ticker'));if(!t)continue;
+    const e=out[t]||(out[t]={cons:null,firms:{}});
+    const o={rating:g('rating'),target:num(g('target')),date:g('date'),buy:num(g('buy')),hold:num(g('hold')),sell:num(g('sell'))};
+    if(/^consensus$/i.test(g('firm')))e.cons=o;else{const fm=FIRMS.find(x=>x.toLowerCase()===g('firm').toLowerCase())||g('firm');e.firms[fm]=o}
+  }
+  return Object.keys(out).length?out:null;
+}
+const isN2=v=>typeof v==='number'&&isFinite(v);
+function addRatings(rows,R,priceKey){
+  if(!R)return 0;let n=0;
+  for(const r of rows){
+    const e=R[cleanSym(String(r.Ticker).split(':').pop())];
+    r['Street Consensus']='';r['Analyst B/H/S']='';r['Avg Target']='';r['Upside to Target %']='';r['Ratings As Of']='';
+    for(const fm of FIRMS)r[fm]='';
+    if(!e)continue;n++;
+    if(e.cons){r['Street Consensus']=e.cons.rating;
+      if(isN2(e.cons.buy)||isN2(e.cons.hold)||isN2(e.cons.sell))r['Analyst B/H/S']=`${e.cons.buy||0}/${e.cons.hold||0}/${e.cons.sell||0}`;
+      if(isN2(e.cons.target)){r['Avg Target']=e.cons.target;const p=r[priceKey];if(p>0)r['Upside to Target %']=Math.round((e.cons.target/p-1)*1000)/10}
+      r['Ratings As Of']=e.cons.date}
+    for(const fm of FIRMS){const x=e.firms[fm];if(x)r[fm]=x.rating+(isN2(x.target)?' · $'+x.target:'')}
+  }
+  return n;
+}
+function parseCsv(text){
+  const rows=[];let row=[],cur='',q=false;
+  if(text.charCodeAt(0)===0xFEFF)text=text.slice(1);
+  for(let i=0;i<text.length;i++){
+    const ch=text[i];
+    if(q){if(ch==='"'){if(text[i+1]==='"'){cur+='"';i++}else q=false}else cur+=ch}
+    else if(ch==='"')q=true;
+    else if(ch===','){row.push(cur);cur=''}
+    else if(ch==='\n'){row.push(cur);rows.push(row);row=[];cur=''}
+    else if(ch==='\r'){}
+    else cur+=ch;
+  }
+  if(cur!==''||row.length){row.push(cur);rows.push(row)}
+  return rows;
+}
+function num(x){
+  if(x===undefined||x===null)return NaN;
+  const s=String(x).trim().replace(/[$,\s]/g,'');
+  if(s===''||/^#|loading|error/i.test(s))return NaN;
+  const n=Number(s);return Number.isFinite(n)?n:NaN;
+}
+function isoDate(s){
+  s=String(s||'').trim();let m;
+  if((m=s.match(/^(\d{4})-(\d{2})-(\d{2})/)))return `${m[1]}-${m[2]}-${m[3]}`;
+  if((m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/)))return `${m[3]}-${m[1].padStart(2,'0')}-${m[2].padStart(2,'0')}`;
+  return s;
+}
+/* Reads a downloaded or linked history tab. Returns {bars:{ticker:{h,l,c,v,asof,f}}, issues:[{t,why}]} */
+function parseSheetCsv(text){
+  const rows=parseCsv(text);
+  let hdr=-1;
+  for(let r=0;r<Math.min(rows.length,5)&&hdr<0;r++)if(rows[r].some(x=>String(x).trim().toLowerCase()==='date'))hdr=r;
+  if(rows.length<3)throw new Error('The file has no history rows. Wait until Google Sheets finishes loading ("Loading..." cells), then download it again.');
+  if(hdr<0)throw new Error('no loaded history found (no "Date" header row, so the formulas may still be loading or show #N/A)');
+  if(hdr<1)throw new Error('The ticker row is missing (Google dropped the first row of the export). Use File, Download, CSV on the tab instead.');
+  const lab=hdr-1,ncols=Math.max((rows[lab]||[]).length,(rows[hdr]||[]).length);
+  const bars={},issues=[];
+  for(let c=0;c<ncols;c+=BLOCK){
+    const label=(rows[lab][c]||'').trim();if(!label)continue;
+    const t=cleanSym(label);if(!t)continue;
+    if(String((rows[hdr]||[])[c]||'').trim().toLowerCase()!=='date'){issues.push({t,why:String((rows[hdr]||[])[c]||'empty').slice(0,40)});continue}
+    const b={h:[],l:[],c:[],v:[],asof:''};let last='';
+    for(let r=hdr+1;r<rows.length;r++){
+      const row=rows[r],d=row[c];if(!d||!String(d).trim())continue;
+      const hi=num(row[c+2]),lo=num(row[c+3]),cl=num(row[c+4]);
+      if(!(hi>0&&lo>0&&cl>0))continue;
+      const vol=num(row[c+5]);
+      b.h.push(hi);b.l.push(lo);b.c.push(cl);b.v.push(Number.isFinite(vol)?vol:0);last=d;
+    }
+    if(!b.c.length){issues.push({t,why:'no numeric rows'});continue}
+    b.asof=isoDate(last);
+    const f={pe:num(rows[lab][c+1]),eps:num(rows[lab][c+2]),beta:num(rows[lab][c+3]),mcap:num(rows[lab][c+4]),lo5:num(rows[lab][c+5]),hi5:num(rows[lab][c+6])};
+    if(Object.values(f).some(Number.isFinite))b.f=f;
+    bars[t]=b;
+  }
+  return {bars,issues};
+}
+
+/* ---------- demo data ---------- */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function gauss(r){return Math.sqrt(-2*Math.log(1-r()))*Math.cos(2*Math.PI*r())}
+function demoData(n=90,seed=7){
+  const rnd=mulberry32(seed),secs=['Information Technology','Health Care','Financials','Energy','Consumer Discretionary','Industrials','Utilities','Materials'];
+  const meta={},bars={},order=[],idx=['S&P 500','Dow 30','Nasdaq-100'];
+  for(let i=0;i<n;i++){
+    const t='DEMO'+String(i).padStart(3,'0'),sec=secs[i%secs.length];
+    meta[t]={name:'Demo Company '+i,sector:sec,industry:`${sec} Sub ${i%3}`,index:idx[i%3]};order.push(t);
+    const drift=0.0003+0.0006*gauss(rnd),vol=0.01+0.02*rnd();let p=50;const b={h:[],l:[],c:[],v:[],asof:new Date().toISOString().slice(0,10)};
+    for(let d=0;d<250;d++){p*=Math.exp(drift+vol*gauss(rnd));b.c.push(p);b.h.push(p*(1+0.015*rnd()));b.l.push(p*(1-0.015*rnd()));b.v.push(1e6+4e6*rnd())}
+    if(i%7!==3){const eps=i%11===5?-0.8:+(1+8*rnd()).toFixed(2);b.f={pe:eps>0?+(8+40*rnd()).toFixed(1):NaN,eps,beta:+(0.6+1.2*rnd()).toFixed(2),mcap:Math.pow(10,9.5+2.5*rnd())}}
+    bars[t]=b;
+  }return {meta,bars,order};
+}
+</script>
+
+<script>
+/* ===================== UI ===================== */
+const $=id=>document.getElementById(id);
+let RATINGS=null,SNAP=[],D=[],tab='short',key='ShortScore',dir=-1,openT=null,stopFlag=false;
+const COLS={short:[['Ticker','tk'],['Index','l'],['Name','l'],['Sector','l'],['Price'],['Change'],['Change %'],['PctFromHigh'],['Ret1M'],['Ret3M'],['RSI'],['IndustryStrength'],['AsOf'],['ShortScore'],['ShortRating','l'],['Street Consensus','l'],['Goldman Sachs','l'],['Morgan Stanley','l'],['JPMorgan','l'],['Bank of America','l'],['ShortWhy','why']],
+snap:[['Ticker','tk'],['Index','l'],['Name','l'],['Sector','l'],['Current Price'],['Change'],['Change %'],['Daily Low'],['Daily High'],['5 Year Low'],['5 Year High'],['Day Range %'],['Day Position %'],['% Off 5Y High'],['% Above 5Y Low'],['5Y Position %'],['Upside to 5Y High %'],['Downside to 5Y Low %'],['Reward/Risk'],['5Y High/Low x'],['Zone','l'],['Flag','l'],['Street Consensus','l'],['Analyst B/H/S'],['Avg Target'],['Upside to Target %'],['Goldman Sachs','l'],['Morgan Stanley','l'],['JPMorgan','l'],['Bank of America','l'],['Ratings As Of'],['ZoneWhy','why']],
+long:[['Ticker','tk'],['Index','l'],['Name','l'],['Sector','l'],['Price'],['Change'],['Change %'],['Low52'],['High52'],['PctFromHigh'],['Ret12M'],['Volatility'],['PE'],['EPS'],['IndustryStrength'],['AsOf'],['LongScore'],['LongRating','l'],['Street Consensus','l'],['Avg Target'],['Upside to Target %'],['Goldman Sachs','l'],['Morgan Stanley','l'],['JPMorgan','l'],['Bank of America','l'],['LongWhy','why']]};
+const esc=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const cls=r=>String(r).toLowerCase().replace(' ','-');
+const RATEC=new Set(['Street Consensus','Goldman Sachs','Morgan Stanley','JPMorgan','Bank of America']);
+const rk=()=>tab==='short'?'ShortRating':tab==='long'?'LongRating':'Street Consensus';
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+
+/* saved price history: IndexedDB when available, in-memory otherwise */
+const mem=new Map();let idb=null,idbTried=false;
+function idbOpen(){return new Promise(res=>{try{const rq=indexedDB.open('stock_tracker',1);
+  rq.onupgradeneeded=()=>rq.result.createObjectStore('bars',{keyPath:'t'});rq.onsuccess=()=>res(rq.result);rq.onerror=()=>res(null)}catch(e){res(null)}})}
+async function cacheAll(){
+  if(!idbTried){idbTried=true;idb=await idbOpen()}
+  if(!idb)return Object.fromEntries(mem);
+  return new Promise(res=>{const out={};const rq=idb.transaction('bars').objectStore('bars').openCursor();
+    rq.onsuccess=e=>{const c=e.target.result;if(c){out[c.value.t]=c.value;mem.set(c.value.t,c.value);c.continue()}else res(out)};rq.onerror=()=>res(out)});
+}
+function cachePut(rec){mem.set(rec.t,rec);if(idb){try{idb.transaction('bars','readwrite').objectStore('bars').put(rec)}catch(e){}}}
+async function cacheClear(){mem.clear();if(!idbTried){idbTried=true;idb=await idbOpen()}
+  if(idb)await new Promise(res=>{try{const tx=idb.transaction('bars','readwrite');tx.objectStore('bars').clear();tx.oncomplete=()=>res();tx.onerror=()=>res()}catch(e){res()}})}
+
+function opts(id,vals,all){const el=$(id),cur=el.value;el.innerHTML=`<option value="">${all}</option>`+vals.map(v=>`<option>${esc(v)}</option>`).join('');el.value=cur}
+function layoutTabs(){
+  $('tShort').classList.toggle('hide',!D.length);$('tLong').classList.toggle('hide',!D.length);$('tSnap').classList.toggle('hide',!SNAP.length);
+}
+function metricCards(){
+  if(!SNAP.length)return '';
+  const num=k=>SNAP.map(r=>r[k]).filter(v=>typeof v==='number');
+  const med=a=>{if(!a.length)return null;a=a.slice().sort((x,y)=>x-y);const h=a.length>>1;return a.length%2?a[h]:(a[h-1]+a[h])/2};
+  const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+  const fmt=(v,u)=>v==null?'n/a':(Math.round(v*10)/10)+(u||'');
+  const p5=num('5Y Position %'),off=num('% Off 5Y High'),dp=num('Day Position %'),rr=SNAP.filter(r=>typeof r['Reward/Risk']==='number');
+  const top=(arr,k,asc,n)=>arr.slice().sort((a,b)=>asc?a[k]-b[k]:b[k]-a[k]).slice(0,n).map(r=>r.Ticker.split(':').pop()).join(', ')||'n/a';
+  const c=(t,b,sub)=>`<div class="card">${t}<b>${b}</b><span class="sub">${sub}</span></div>`;
+  const nearHi=SNAP.filter(r=>r.Zone==='Near 5-year high').length,nearLo=SNAP.filter(r=>r.Zone==='Near 5-year low').length;
+  const upper=p5.filter(v=>v>=50).length,green=dp.filter(v=>v>=50).length;
+  return c('Median 5Y position',fmt(med(p5),'%'),'0% = 5-year low, 100% = 5-year high')
+   +c('Average off 5Y high',fmt(avg(off),'%'),`Deepest: ${top(SNAP.filter(r=>typeof r['% Off 5Y High']==='number'),'% Off 5Y High',true,3)}`)
+   +c('Breadth',p5.length?Math.round(upper/p5.length*100)+'% in upper half':'n/a',`${nearHi} near 5Y high · ${nearLo} near 5Y low`)
+   +c('Today',dp.length?Math.round(green/dp.length*100)+'% in top half of day range':'n/a','Avg day range '+fmt(avg(num('Day Range %')),'%'))
+   +c('Best reward/risk',fmt(rr.length?Math.max(...rr.map(r=>r['Reward/Risk'])):null,'x'),`Top: ${top(rr,'Reward/Risk',false,3)} (upside to 5Y high vs downside to 5Y low)`);
+}
+function cards(){
+  const mc=metricCards();
+  if(!D.length){
+    const z=k=>SNAP.filter(r=>r.Zone===k).length;
+    $('cards').innerHTML=`<div class="card">Range view<b>${SNAP.length} stocks</b><span class="sub">Near 5-year low: ${z('Near 5-year low')} · Lower: ${z('Lower range')} · Mid: ${z('Mid-range')} · Upper: ${z('Upper range')} · Near 5-year high: ${z('Near 5-year high')}</span></div><div class="card">Buy/Sell ratings<b>need price history</b><span class="sub">Choose a price-history CSV too (see the optional section above).</span></div>`+mc;return;
+  }
+  const f=k=>{const c={};D.forEach(r=>c[r[k]]=(c[r[k]]||0)+1);return c};
+  const t=c=>LEVELS.slice().reverse().map(k=>`${k}: ${c[k]||0}`).join(' · ');
+  const mk=(name,c)=>`<div class="card">${name}<b>${(c['Strong Buy']||0)+(c['Buy']||0)} buys / ${(c['Sell']||0)+(c['Strong Sell']||0)} sells</b><span class="sub">${t(c)}</span></div>`;
+  $('cards').innerHTML=mk('Short-term',f('ShortRating'))+mk('Long-term',f('LongRating'))+mc;
+}
+function detail(r){return `<tr class="detail"><td colspan="${COLS[tab].length}"><b>${esc(r.Ticker)}</b> ${esc(r.Name)} &middot; ${esc(r.Index)} &middot; ${esc(r.Lists||'')} &middot; ${esc(r.Industry||r.Sector)}<br>
+52-week range ${r.Low52} – ${r.High52} (${r.PctFromHigh}% from high, +${r.PctFromLow}% from low) &middot; range over ${r.Days} days of history ${r.LowRange} – ${r.HighRange} &middot; data as of ${esc(r.AsOf||'n/a')}<br>
+Returns: 1M ${r.Ret1M}% · 3M ${r.Ret3M}% · 6M ${r.Ret6M}% · ${r.Days<253?'~12M':'12M'} ${r.Ret12M}% &middot; RSI ${r.RSI} &middot; volatility ${r.Volatility}% &middot; industry strength ${r.IndustryStrength}/100${r.Low5Y!==''&&r.High5Y!==''?` &middot; 5-year range ${r.Low5Y} – ${r.High5Y} (price is ${Math.round((r.Price/r.High5Y-1)*100)}% from the 5-year high)`:''}${r.PE!==''||r.EPS!==''?`<br>P/E ${r.PE===''?'n/a':r.PE} · EPS ${r.EPS===''?'n/a':r.EPS} · beta ${r.Beta===''?'n/a':r.Beta} · market cap ${r.MktCapB===''?'n/a':'$'+r.MktCapB+'B'}`:''}<br>
+<b>Short-term (${r.ShortRating}, ${r.ShortScore}):</b> ${esc(r.ShortWhy)}<br><b>Long-term (${r.LongRating}, ${r.LongScore}):</b> ${esc(r.LongWhy)}</td></tr>`}
+const COLF={short:{},long:{},snap:{}};
+const RATES=['Strong Buy','Buy','Hold','Sell','Strong Sell'];
+const SIGNED=new Set(['Change','Change %']),PRICEC=new Set(['Price','Current Price']);
+const LABEL={Name:'Company'};
+const isRateCol=k=>k.endsWith('Rating')||RATEC.has(k);
+const dataset=()=>tab==='snap'?SNAP:D;
+let curRows=[];
+function numMatch(v,ex){
+  ex=ex.trim();if(!ex)return true;
+  if(typeof v!=='number')return false;
+  let m=ex.match(/^(>=|<=|>|<|=)\s*(-?\d+(?:\.\d+)?)$/);
+  if(m){const n=+m[2];return m[1]==='>'?v>n:m[1]==='<'?v<n:m[1]==='>='?v>=n:m[1]==='<='?v<=n:v===n}
+  m=ex.match(/^(-?\d+(?:\.\d+)?)\s*(?:\.\.|to|-)\s*(-?\d+(?:\.\d+)?)$/i);
+  if(m){const lo=Math.min(+m[1],+m[2]),hi=Math.max(+m[1],+m[2]);return v>=lo&&v<=hi}
+  m=ex.match(/^-?\d+(?:\.\d+)?$/);if(m)return String(v).startsWith(ex)||v===+ex;
+  return String(v).includes(ex);
+}
+function passRow(r){
+  const q=$('q').value.trim().toLowerCase(),s=$('sec').value,i=$('idx').value,t=$('rt').value;
+  if(q&&!(String(r.Ticker).toLowerCase().includes(q)||String(r.Name).toLowerCase().includes(q)))return false;
+  if(s&&r.Sector!==s)return false;
+  if(i&&r.Index!==i)return false;
+  if(t&&String(r[rk()]??'').split(' · ')[0]!==t)return false;
+  const cf=COLF[tab];
+  for(const c of COLS[tab]){const fv=cf[c[0]];if(!fv)continue;const v=r[c[0]];
+    if(isRateCol(c[0])){if(String(v??'').split(' · ')[0]!==fv)return false}
+    else if(c[0]==='Ticker'||c[0]==='Name'||c[0]==='ZoneWhy'||c[0].endsWith('Why')){if(!String(v??'').toLowerCase().includes(fv.toLowerCase()))return false}
+    else if(typeof v==='number'||(typeof(dataset()[0]||{})[c[0]]==='number')){if(!numMatch(v,fv))return false}
+    else if(String(v??'')!==fv)return false}
+  return true;
+}
+function buildHead(){
+  const cols=COLS[tab],data=dataset(),cf=COLF[tab];
+  const sortRow='<tr class="s">'+cols.map(c=>`<th class="${c[1]==='tk'?'l':c[1]||''}" data-k="${esc(c[0])}">${esc(LABEL[c[0]]||c[0])}${key===c[0]?(dir<0?' ▼':' ▲'):''}</th>`).join('')+'</tr>';
+  const filtRow='<tr class="f">'+cols.map(c=>{
+    const k=c[0],val=cf[k]||'',vals=data.map(r=>r[k]);
+    if(k.endsWith('Why'))return '<th></th>';
+    if(isRateCol(k))return `<th><select data-f="${esc(k)}"><option value="">All</option>${RATES.map(x=>`<option${val===x?' selected':''}>${x}</option>`).join('')}</select></th>`;
+    const isNum=vals.some(v=>typeof v==='number');
+    if(isNum)return `<th><input type="text" data-f="${esc(k)}" placeholder="&gt;5  &lt;-2  1..9" value="${esc(val)}"></th>`;
+    const distinct=[...new Set(vals.filter(v=>v!==''&&v!=null))].sort();
+    if(k!=='Ticker'&&k!=='Name'&&distinct.length&&distinct.length<=40)return `<th><select data-f="${esc(k)}"><option value="">All</option>${distinct.map(x=>`<option${val===x?' selected':''}>${esc(x)}</option>`).join('')}</select></th>`;
+    return `<th><input type="text" data-f="${esc(k)}" placeholder="contains" value="${esc(val)}"></th>`;
+  }).join('')+'</tr>';
+  $('h').innerHTML=sortRow+filtRow;
+  document.querySelectorAll('#h tr.s th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(key===k)dir*=-1;else{key=k;dir=-1}buildHead();renderBody()});
+}
+function cellHtml(r,c){
+  const k=c[0],v=r[k];let cl=c[1]==='tk'?'l tk':c[1]||'',txt=esc(v);
+  if(SIGNED.has(k)&&typeof v==='number'){txt=(v>0?'+':'')+v.toFixed(2)+(k==='Change %'?'%':'');cl+=v>0?' up':v<0?' down':''}
+  else if(PRICEC.has(k)&&typeof r.Change==='number')cl+=r.Change>0?' up':r.Change<0?' down':'';
+  else if(isRateCol(k))cl+=' '+cls(String(v??'').split(' · ')[0]);
+  return `<td class="${cl}"${k==='Ticker'?` data-pop="${esc(r.Ticker)}"`:''}>${txt}</td>`;
+}
+function renderBody(){
+  const cols=COLS[tab],isSnap=tab==='snap',all=dataset();
+  const rows=all.filter(passRow);
+  rows.sort((a,b)=>{const x=a[key],y=b[key];
+    if(x===''||x==null)return 1;if(y===''||y==null)return -1;
+    return (typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y)))*dir});
+  curRows=rows;
+  $('cnt').textContent=`Showing ${rows.length} of ${all.length}`;
+  $('b').innerHTML=rows.slice(0,1000).map(r=>`<tr class="r" data-t="${esc(r.Ticker)}">`+cols.map(c=>cellHtml(r,c)).join('')+'</tr>'+(!isSnap&&openT===r.Ticker?detail(r):'')).join('');
+  document.querySelectorAll('tr.r').forEach(tr=>tr.onclick=()=>{if(tab==='snap')return;openT=openT===tr.dataset.t?null:tr.dataset.t;renderBody()});
+}
+function render(){buildHead();renderBody()}
+function clearFilters(){
+  $('q').value='';$('sec').value='';$('idx').value='';$('rt').value='';
+  COLF.short={};COLF.long={};COLF.snap={};render();
+}
+/* hover card on the ticker */
+let popT=null;
+const popEl=()=>$('pop');
+function popHtml(r){
+  const g=k=>r[k]===''||r[k]==null?null:r[k];
+  const sym=r.Ticker,ex=r.Index;
+  const gf=ex?`https://www.google.com/finance/quote/${encodeURIComponent(sym)}:${encodeURIComponent(ex)}`:`https://www.google.com/finance/?q=${encodeURIComponent(sym)}`;
+  const price=g('Current Price')??g('Price'),chg=g('Change'),chp=g('Change %');
+  const cc=typeof chg==='number'?(chg>0?'up':chg<0?'down':''):'';
+  const line=(k,v)=>v==null?'':`<div><span class="k">${k}</span> ${v}</div>`;
+  const f=(a,b)=>a==null||b==null?null:`${a} – ${b}`;
+  let h=`<h3>${esc(r.Name||sym)} <span class="k">${esc(ex?ex+':':'')}${esc(sym)}</span></h3>`;
+  h+=`<div><b>${price==null?'n/a':'$'+price}</b>`+(typeof chg==='number'?` <span class="${cc}">${chg>0?'+':''}${chg.toFixed(2)} (${chp>0?'+':''}${chp}%)</span>`:'')+`</div>`;
+  h+=line('Day range',f(g('Daily Low'),g('Daily High')))+line('5-year range',f(g('5 Year Low')??g('Low5Y'),g('5 Year High')??g('High5Y')))
+    +line('52-week range',f(g('Low52'),g('High52')))+line('Zone',g('Zone')?esc(r.Zone):null);
+  if(g('Street Consensus'))h+=line('Street',`${esc(r['Street Consensus'])}`+(g('Analyst B/H/S')?` (B/H/S ${esc(r['Analyst B/H/S'])})`:'')+(g('Avg Target')?`, avg target $${r['Avg Target']}`+(g('Upside to Target %')!=null?` (${r['Upside to Target %']>0?'+':''}${r['Upside to Target %']}%)`:''):''));
+  for(const fm of FIRMS)if(g(fm))h+=line(fm,esc(r[fm]));
+  if(g('ShortRating'))h+=line('Short / long-term',`${esc(r.ShortRating)} / ${esc(r.LongRating)}`);
+  h+=`<div style="margin-top:8px"><a href="${gf}" target="_blank" rel="noopener">Live quote on Google Finance ↗</a></div><div class="k" style="font-size:11px;margin-top:4px">Figures above come from your file. Google Finance can't be embedded in or read by a web page, so the live price opens in its own tab.</div>`;
+  return h;
+}
+function showPop(td){
+  const r=curRows.find(x=>x.Ticker===td.dataset.pop);if(!r)return;
+  const p=popEl();p.innerHTML=popHtml(r);p.style.display='block';
+  const b=td.getBoundingClientRect(),pw=p.offsetWidth,ph=p.offsetHeight;
+  let x=b.left,y=b.bottom+6;if(x+pw>innerWidth-8)x=innerWidth-pw-8;if(y+ph>innerHeight-8)y=Math.max(8,b.top-ph-6);
+  p.style.left=Math.max(8,x)+'px';p.style.top=y+'px';
+}
+const hidePop=()=>{clearTimeout(popT);popT=setTimeout(()=>{popEl().style.display='none'},250)};
+function setTab(t){tab=t;key=t==='short'?'ShortScore':t==='long'?'LongScore':'5Y Position %';dir=t==='snap'?1:-1;
+  [['short','tShort'],['long','tLong'],['snap','tSnap']].forEach(([n,id])=>$(id).classList.toggle('on',t===n));$('rt').options.length&&($('rt').options[0].textContent=t==='snap'?'All street ratings':'All ratings');render()}
+function show(rows,meta){
+  D=rows;layoutTabs();
+  if(!D.length&&!SNAP.length){$('results').classList.add('hide');$('empty').classList.remove('hide');return}
+  $('empty').classList.add('hide');$('results').classList.remove('hide');$('csv').disabled=false;
+  $('upd').textContent=`Last run ${new Date(meta.updated).toLocaleString()} · ${meta.source} · `+(D.length?`${D.length} stocks scored`+(meta.total?` of ${meta.total} in your lists`:'')+(meta.oldest?` · oldest data ${meta.oldest}`:''):`Range view of ${SNAP.length} stocks (no price history yet)`);
+  const all=D.length?D:SNAP;
+  opts('sec',[...new Set(all.map(r=>r.Sector))].sort(),'All sectors');
+  opts('idx',[...new Set(all.map(r=>r.Index).filter(Boolean))].sort(),'All indexes');
+  opts('rt',RATES,'All ratings');
+  if(!D.length)setTab('snap');else{if(tab==='snap'&&!SNAP.length)tab='short';setTab(tab==='snap'?'snap':tab)}
+  cards();
+}
+function msg(t,err){$('msg').textContent=t;$('msg').className='msg'+(err?' err':'')}
+function prog(p){$('prog').style.display=p==null?'none':'block';if(p!=null)$('pb').style.width=p+'%'}
+function setRunning(r){$('run').disabled=r;$('stop').disabled=!r}
+
+async function getUniverse(notes){
+  let u=null;
+  try{u=await loadUniverse({spx:true,dow:true,ndx:true},'',()=>{})}catch(e){}
+  if(!u||!u.order.length){
+    let cached=null;try{cached=JSON.parse(store.get('st_meta')||'null')}catch(e){}
+    if(cached&&cached.order&&cached.order.length){notes.push('used saved company/sector lists');return cached}
+    return null;
+  }
+  store.set('st_meta',JSON.stringify(u));return u;
+}
+const SRC_LABEL={file:'Uploaded file',demo:'DEMO DATA'};
+const readFile=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsText(f)});
+const isHistText=text=>parseCsv(text).slice(0,5).some(r=>r.some(x=>String(x).trim().toLowerCase()==='date'));
+async function run(srcOverride){
+  const src=typeof srcOverride==='string'?srcOverride:'file';
+  stopFlag=false;setRunning(true);msg('Starting...');prog(1);
+  const notes=[];
+  try{
+    let meta,order,bars={},snapRows=[];
+    if(src==='demo'){const d=demoData();meta=d.meta;bars=d.bars;order=d.order}
+    else{
+      const files=[...$('files').files];
+      if(!files.length)throw new Error('Choose a CSV file first (use the file chooser), then press Run analysis.');
+      let snapItems=null,ratings=null;const bad=[],seen=new Set();let issues=0;
+      for(const f of files){
+        msg(`Reading ${f.name}...`);
+        let text;try{text=await readFile(f)}catch(e){bad.push(`${f.name}: could not read`);continue}
+        const rt=parseRatings(text);
+        if(rt){ratings=Object.assign(ratings||{},rt);continue}
+        if(isHistText(text)){
+          try{const r=parseSheetCsv(text);for(const t in r.bars){const rec=r.bars[t];rec.t=t;bars[t]=rec}issues+=r.issues.length}
+          catch(e){bad.push(`${f.name}: ${e.message}`)}
+        }else{
+          const it=parseSnapshot(text);
+          if(it){snapItems=snapItems||[];for(const x of it)if(!seen.has(x.t)){seen.add(x.t);snapItems.push(x)}}
+          else{const list=parseTickerTable(text);if(list){store.set('st_mytickers',JSON.stringify(list));bad.push(`${f.name}: has tickers but no "Current Price" column, so nothing to analyse`)}else bad.push(`${f.name}: could not find a Ticker and Current Price table or a price-history table`)}
+        }
+      }
+      if(!snapItems&&!Object.keys(bars).length)throw new Error('Nothing usable in the chosen file(s). '+bad.join(' | '));
+      if(bad.length)notes.push('Skipped: '+bad.join('; '));
+      if(issues)notes.push(`${issues} tickers in the history file had no usable data`);
+      msg('Looking up company and sector names (optional)...');
+      const u=await getUniverse(notes);meta=u?{...u.meta}:{};
+      order=Object.keys(bars);
+      for(const t of order){const m0=meta[t]||{name:'',sector:null,industry:null,index:''};meta[t]={...m0,index:(m0.index?m0.index+', ':'')+'My file'}}
+      if(snapItems)snapRows=snapshotRows(snapItems,meta);
+      RATINGS=ratings||parseRatings(BUILTIN_RATINGS_CSV);
+      if(snapItems&&!snapItems.some(x=>x.pc>0||isFinite(x.chg)))notes.push('No "Previous Close" column in your file, so Change and the green/red prices are blank. In your Google Sheet add a column headed Previous Close with =GOOGLEFINANCE(A2,"closeyest") and download the CSV again');
+      if(!order.length)notes.push('No price history chosen, so this is the Range view only. Add a price-history file for Buy/Sell ratings.');
+    }
+    msg('Scoring...');prog(97);
+    const rows=analyze(meta,bars);
+    if(src!=='demo'||true){
+      const exMap={};(snapRows||[]).forEach(r=>exMap[r.Ticker]=r.Index);
+      for(const r of rows){const info=INFO[r.Ticker]||[],c=bars[r.Ticker]&&bars[r.Ticker].c;
+        r.Lists=r.Index;r.Index=exMap[r.Ticker]||info[1]||'';if(!r.Name)r.Name=info[0]||'';if(r.Sector==='Unclassified'&&info[2])r.Sector=info[2];
+        if(c&&c.length>1){const p=c[c.length-1],q=c[c.length-2];r['Prev Close']=Math.round(q*100)/100;r.Change=Math.round((p-q)*100)/100;r['Change %']=Math.round((p/q-1)*10000)/100}
+        else{r['Prev Close']='';r.Change='';r['Change %']=''}}
+    }
+    if(src==='file'&&RATINGS){const n1=addRatings(snapRows,RATINGS,'Current Price'),n2=addRatings(rows,RATINGS,'Price');const ds=Object.values(RATINGS).map(e=>e.cons&&e.cons.date).filter(Boolean).sort();notes.push(`built-in analyst ratings matched for ${Math.max(n1,n2)} stocks`+(ds.length?` (oldest consensus date ${ds[0]})`:''))}
+    const skipped=Object.keys(bars).length-rows.length;if(skipped>0)notes.push(`${skipped} skipped (under 221 trading days of history)`);
+    const asofs=rows.map(r=>r.AsOf).filter(Boolean).sort();
+    const m={updated:new Date().toISOString(),source:SRC_LABEL[src],total:0,oldest:asofs[0]||''};
+    store.set('st_results',JSON.stringify({meta:m,rows}));
+    SNAP=snapRows;store.set('st_snap',JSON.stringify(snapRows));
+    show(rows,m);prog(100);
+    msg((stopFlag?'Stopped early. ':'Done. ')+notes.join(' | '));
+  }catch(e){msg('Run failed: '+e.message,true);prog(null)}
+  setRunning(false);
+}
+async function buildTemplates(){
+  try{
+    let items=null;
+    for(const f of [...$('files').files]){try{const t=await readFile(f);if(!isHistText(t)){const l=parseTickerTable(t);if(l){items=l;break}}}catch(e){}}
+    if(!items)throw new Error('Choose your tickers CSV with the file chooser first, then press Build.');
+    const chunk=Math.max(20,Math.min(400,+$('chunk').value||100));
+    const out=buildSheetCsvs(items,chunk,$('s5y').checked,'History');
+    out.forEach((x,i)=>setTimeout(()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([x.text],{type:'text/csv'}));a.download=x.name;a.click()},i*700));
+    msg(`Created ${out.map(x=>x.name).join(', ')} for ${items.length} tickers. Import each into a Google Sheet as a new tab, wait for it to load, download the tab as CSV, then choose it here with your tickers file.`);
+  }catch(e){msg(e.message,true)}
+}
+function downloadCsv(){
+  const data=tab==='snap'||!D.length?SNAP:D;if(!data.length)return;const keys=Object.keys(data[0]);
+  const q=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const csv=[keys.join(',')].concat(data.map(r=>keys.map(k=>q(r[k])).join(','))).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.download=`SkrillaInvestments_${new Date().toISOString().slice(0,10)}.csv`;a.click();
+}
+function saveSettings(){store.set('st_settings',JSON.stringify({chunk:$('chunk').value,s5y:$('s5y').checked}))}
+$('run').onclick=()=>run();$('stop').onclick=()=>{stopFlag=true;msg('Stopping...')};$('csv').onclick=downloadCsv;$('demo').onclick=()=>run('demo');
+$('build').onclick=buildTemplates;
+$('files').onchange=e=>{const fs=[...e.target.files];$('fileinfo').textContent=fs.length?`${fs.length} file${fs.length>1?'s':''} chosen: ${fs.map(f=>f.name).join(', ')}. Press Run analysis.`:'No file chosen yet.'};
+$('clear').onclick=()=>{if(!confirm('Delete saved results from this browser?'))return;
+  store.del('st_results');store.del('st_meta');store.del('st_snap');D=[];SNAP=[];show([],{});$('upd').textContent='No analysis yet';msg('Saved data cleared.')};
+$('tShort').onclick=()=>setTab('short');$('tLong').onclick=()=>setTab('long');$('tSnap').onclick=()=>setTab('snap');
+['q','sec','idx','rt'].forEach(id=>{$(id).addEventListener('input',renderBody);$(id).addEventListener('change',renderBody);$(id).addEventListener('keyup',renderBody)});
+$('clr').onclick=clearFilters;
+$('h').addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.f;if(k===undefined)return;COLF[tab][k]=e.target.value;renderBody()});
+$('h').addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.f;if(k===undefined)return;COLF[tab][k]=e.target.value;renderBody()});
+$('b').addEventListener('mouseover',e=>{const td=e.target.closest&&e.target.closest('td[data-pop]');if(td){clearTimeout(popT);showPop(td)}});
+$('b').addEventListener('mouseout',e=>{if(e.target.closest&&e.target.closest('td[data-pop]'))hidePop()});
+$('pop').addEventListener('mouseenter',()=>clearTimeout(popT));$('pop').addEventListener('mouseleave',hidePop);
+['chunk','s5y'].forEach(id=>$(id).onchange=saveSettings);
+(function init(){
+  try{const s=JSON.parse(store.get('st_settings')||'null');if(s){$('chunk').value=s.chunk||100;$('s5y').checked=s.s5y!==false}}catch(e){}
+  try{SNAP=JSON.parse(store.get('st_snap')||'[]')||[]}catch(e){SNAP=[]}
+  if(SNAP.length&&!('Change' in SNAP[0]))SNAP=[];
+  try{const r=JSON.parse(store.get('st_results')||'null');if(r&&r.rows&&r.rows.length&&!('Lists' in r.rows[0]))r.rows=[];if(r&&r.rows&&(r.rows.length||SNAP.length))show(r.rows,r.meta)}catch(e){}
+})();
+</script></body></html>

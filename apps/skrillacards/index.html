@@ -1,0 +1,739 @@
+<!doctype html><html><head><script src="../../js/local-claude.js"></script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>SkrillaCards</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root {
+  --bg: #0b1020; --panel: #121a30; --panel2: #18223d; --line: #26335a;
+  --text: #e8edf9; --muted: #8e9bc0; --accent: #f5b301; --accent2: #3ddc97;
+  --bad: #ff6b6b; --radius: 12px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+body { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 14px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+h1 { margin: 0; font-size: 22px; letter-spacing: .5px; }
+h1 span { color: var(--accent); }
+h2 { margin: 0 0 12px; font-size: 18px; }
+h3 { margin: 22px 0 8px; font-size: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+button { font: inherit; border-radius: 8px; border: 1px solid var(--line); padding: 8px 14px;
+  background: var(--panel2); color: var(--text); cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); color: #1a1300; border-color: var(--accent); font-weight: 600; }
+button.ghost { background: transparent; }
+button.danger { color: var(--bad); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+
+.tabs { display: flex; gap: 4px; padding: 10px 0 0; overflow-x: auto; border-bottom: 1px solid var(--line); }
+.tab { border: 1px solid transparent; border-bottom: none; border-radius: 10px 10px 0 0; padding: 9px 16px;
+  background: transparent; color: var(--muted); white-space: nowrap; }
+.tab.active { background: var(--panel); color: var(--text); border-color: var(--line); font-weight: 600; }
+.tab small { color: var(--accent); margin-left: 6px; font-weight: 400; }
+
+main { padding: 18px 0 60px; max-width: 1280px; margin: 0 auto; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.tile { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+.tile .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.tile .v { font-size: 24px; font-weight: 700; margin-top: 4px; }
+.tile .s { color: var(--muted); font-size: 12px; margin-top: 2px; }
+.pos { color: var(--accent2); } .neg { color: var(--bad); }
+
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0 10px; }
+.bar .grow { flex: 1; min-width: 160px; }
+.source-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; margin-bottom: 4px; }
+.source-head .meta { color: var(--muted); font-size: 13px; }
+.source-head a { color: var(--accent); }
+.badge { font-size: 11px; padding: 2px 8px; border-radius: 99px; background: var(--panel2); border: 1px solid var(--line); color: var(--muted); }
+
+input, select, textarea { font: inherit; color: var(--text); background: var(--panel2); border: 1px solid var(--line);
+  border-radius: 8px; padding: 8px 10px; width: 100%; }
+textarea { font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
+label { display: block; margin: 10px 0; color: var(--muted); font-size: 13px; }
+label > input, label > select { margin-top: 4px; }
+
+.tablewrap { overflow: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); max-height: 62vh; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { position: sticky; top: 0; background: var(--panel2); cursor: pointer; user-select: none; font-size: 12px;
+  color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+th.sorted::after { content: " ▲"; color: var(--accent); }
+th.sorted.desc::after { content: " ▼"; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr:hover td { background: rgba(255,255,255,.03); }
+tr.sold td { opacity: .55; }
+.empty { padding: 40px 20px; text-align: center; color: var(--muted); }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+.note { background: var(--panel); border: 1px dashed var(--line); border-radius: var(--radius); padding: 12px 14px;
+  color: var(--muted); font-size: 13px; margin: 12px 0; }
+.note b { color: var(--text); }
+
+dialog { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 14px;
+  padding: 20px; width: min(560px, 94vw); }
+dialog::backdrop { background: rgba(0,0,0,.6); }
+.row { display: flex; gap: 8px; } .row.end { justify-content: flex-end; margin-top: 14px; }
+.hint { color: var(--muted); font-size: 13px; margin: 6px 0; }
+.mapgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; max-height: 40vh; overflow: auto; }
+.mapgrid label { margin: 0; }
+.preview { margin-top: 12px; font-size: 12px; color: var(--muted); overflow: auto; max-height: 120px; }
+
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(80px); background: var(--panel2);
+  border: 1px solid var(--accent); padding: 10px 16px; border-radius: 10px; transition: transform .25s; max-width: 90vw; z-index: 99; }
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+.subtabs { display: flex; gap: 6px; margin: 16px 0 12px; flex-wrap: wrap; }
+.sub { border-radius: 99px; padding: 6px 16px; background: transparent; color: var(--muted); }
+.sub.active { background: var(--accent); color: #1a1300; border-color: var(--accent); font-weight: 600; }
+
+@media (max-width: 640px) { main { padding: 14px 0 60px; } .mapgrid { grid-template-columns: 1fr; } }
+
+</style>
+
+<header class="top">
+  <h1>Skrilla<span>Cards</span></h1>
+  <div class="actions">
+    <button id="btnAdd" class="primary">+ Add source</button>
+    <button id="btnBackup" class="ghost">Backup</button>
+    <button id="btnRestore" class="ghost">Restore</button>
+  </div>
+</header>
+
+<nav id="tabs" class="tabs" role="tablist"></nav>
+<main id="view"></main>
+
+<dialog id="dlgSource">
+  <form method="dialog" id="formSource">
+    <h2 id="srcTitle">Add source</h2>
+    <label>Name<input id="srcName" name="name" required placeholder="e.g. BSC Store, Master Collection"></label>
+    <label>Type
+      <select id="srcType" name="type">
+        <option value="sheet">Google Sheet</option>
+        <option value="bsc">BuySportsCards store</option>
+        <option value="collx">Collx store</option>
+        <option value="other">Other / CSV only</option>
+      </select>
+    </label>
+    <label>Link (sheet URL or store page)<input id="srcUrl" name="url" type="url" placeholder="https://..."></label>
+    <p class="hint" id="srcHint"></p>
+    <div class="row end">
+      <button value="cancel" class="ghost" formnovalidate>Cancel</button>
+      <button value="ok" class="primary">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlgMap">
+  <form method="dialog" id="formMap">
+    <h2>Match your columns</h2>
+    <p class="hint">Pick which column holds each field. Unmatched fields are left blank. This mapping is saved for next time.</p>
+    <div id="mapGrid" class="mapgrid"></div>
+    <div id="mapPreview" class="preview"></div>
+    <div class="row end">
+      <button value="cancel" class="ghost" formnovalidate>Cancel</button>
+      <button value="ok" class="primary">Import</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlgPaste">
+  <form method="dialog" id="formPaste">
+    <h2>Paste CSV</h2>
+    <p class="hint">Paste cells copied from Google Sheets, or CSV text from an inventory export. The first row must be the headers.</p>
+    <textarea id="pasteText" name="csv" rows="10" placeholder="Player,Year,Set,Qty,Cost,Price"></textarea>
+    <div class="row end">
+      <button value="cancel" class="ghost" formnovalidate>Cancel</button>
+      <button value="ok" class="primary">Continue</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlgAsk">
+  <form method="dialog" id="formAsk">
+    <p id="askMsg"></p>
+    <div class="row end">
+      <button value="cancel" class="ghost">Cancel</button>
+      <button value="ok" class="primary" id="askOk">OK</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlgBackup">
+  <form method="dialog">
+    <h2>Backup</h2>
+    <p class="hint">Your data lives in this browser only. Copy this text and keep it somewhere safe, such as a note or an email to yourself. Use Restore to load it back.</p>
+    <textarea id="backupText" rows="8" readonly></textarea>
+    <div class="row end">
+      <button type="button" class="primary" id="btnCopyBackup">Copy</button>
+      <button value="close" class="ghost">Close</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlgRestore">
+  <form method="dialog" id="formRestore">
+    <h2>Restore</h2>
+    <p class="hint">Paste backup text below, or choose a backup file. This replaces the data in this browser.</p>
+    <textarea id="restoreText" rows="8" placeholder="Paste backup text here"></textarea>
+    <label>Or choose a file<input type="file" id="fileRestore" accept=".json,.txt,application/json"></label>
+    <div class="row end">
+      <button value="cancel" class="ghost" formnovalidate>Cancel</button>
+      <button value="ok" class="primary">Restore</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status"></div>
+<input type="file" id="fileCsv" accept=".csv,text/csv,.tsv,.txt" hidden>
+
+<script>
+/* SkrillaKards core logic: CSV parsing, column mapping, metrics.
+   Pure functions, no DOM, so it runs in the browser and in Node tests. */
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) module.exports = factory();
+  else root.Core = factory();
+})(typeof self !== "undefined" ? self : this, function () {
+  "use strict";
+
+  // ---------- CSV ----------
+  function parseCSV(text) {
+    text = String(text || "").replace(/^﻿/, "");
+    const rows = [];
+    // Copying cells out of Google Sheets gives tab-separated text, so pick the delimiter from the header line.
+    const head = text.split(/\r?\n/)[0] || "";
+    const delim = (head.match(/\t/g) || []).length > (head.match(/,/g) || []).length ? "\t" : ",";
+    let row = [], field = "", inQ = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (inQ) {
+        if (c === '"') {
+          if (text[i + 1] === '"') { field += '"'; i++; }
+          else inQ = false;
+        } else field += c;
+      } else if (c === '"') inQ = true;
+      else if (c === delim) { row.push(field); field = ""; }
+      else if (c === "\n" || c === "\r") {
+        if (c === "\r" && text[i + 1] === "\n") i++;
+        row.push(field); field = "";
+        if (row.some(v => v.trim() !== "")) rows.push(row);
+        row = [];
+      } else field += c;
+    }
+    row.push(field);
+    if (row.some(v => v.trim() !== "")) rows.push(row);
+    return rows;
+  }
+
+  // ---------- Column mapping ----------
+  const FIELDS = [
+    { key: "player", label: "Player / Card", aliases: ["player", "name", "card", "card name", "title", "description", "product name", "item"] },
+    { key: "year", label: "Year", aliases: ["year", "season"] },
+    { key: "set", label: "Set", aliases: ["set", "set name", "series", "product", "release"] },
+    { key: "brand", label: "Brand", aliases: ["brand", "brand name", "manufacturer"] },
+    { key: "team", label: "Team", aliases: ["team", "team name", "teams"] },
+    { key: "number", label: "Card #", aliases: ["card #", "card number", "number", "no", "no.", "#", "card no"] },
+    { key: "sport", label: "Sport", aliases: ["sport", "category", "league"] },
+    { key: "grade", label: "Grade", aliases: ["grade", "condition", "grading", "graded", "psa", "bgs", "sgc"] },
+    { key: "qty", label: "Qty", aliases: ["qty", "quantity", "count", "units", "stock", "available quantity"] },
+    { key: "cost", label: "Cost (each)", aliases: ["cost", "purchase price", "paid", "buy price", "cost basis", "my cost", "unit cost"] },
+    { key: "listPrice", label: "List price", aliases: ["price", "list price", "listing price", "asking price", "your price", "sell price", "listed"] },
+    { key: "market", label: "Market value", aliases: ["market", "market value", "market price", "value", "current value", "comp", "est value", "tcg market price"] },
+    { key: "soldPrice", label: "Sold price", aliases: ["sold price", "sale price", "sold for", "sold", "sold amount"] },
+    { key: "notes", label: "Notes", aliases: ["notes", "note", "comments", "location", "sku"] },
+  ];
+  const NUMERIC = new Set(["year", "qty", "cost", "listPrice", "market", "soldPrice"]);
+
+  const norm = s => String(s || "").toLowerCase().replace(/[^a-z0-9#. ]/g, " ").replace(/\s+/g, " ").trim();
+
+  // Returns {fieldKey: columnIndex} guessed from the header row.
+  function guessMapping(headers) {
+    const map = {}, used = new Set();
+    const h = headers.map(norm);
+    // exact alias pass first, then "contains" pass
+    for (const pass of [0, 1]) {
+      for (const f of FIELDS) {
+        if (map[f.key] !== undefined) continue;
+        for (let i = 0; i < h.length; i++) {
+          if (used.has(i)) continue;
+          const hit = pass === 0
+            ? f.aliases.includes(h[i])
+            : f.aliases.some(a => a.length > 3 && h[i].includes(a));
+          if (hit) { map[f.key] = i; used.add(i); break; }
+        }
+      }
+    }
+    return map;
+  }
+
+  function money(v) {
+    if (v === null || v === undefined) return 0;
+    const n = parseFloat(String(v).replace(/[^0-9.\-]/g, ""));
+    return Number.isFinite(n) ? n : 0;
+  }
+
+  function guessSport(text) {
+    const t = norm(text);
+    if (/basketball|nba|wnba/.test(t)) return "Basketball";
+    if (/football|nfl/.test(t)) return "Football";
+    if (/baseball|mlb/.test(t)) return "Baseball";
+    if (/hockey|nhl/.test(t)) return "Hockey";
+    if (/soccer|mls|premier|futbol/.test(t)) return "Soccer";
+    if (/pokemon|magic|yugioh|tcg/.test(t)) return "TCG";
+    return "";
+  }
+
+  // Turn parsed CSV rows + mapping into normalized card objects.
+  function toCards(rows, mapping) {
+    if (!rows.length) return [];
+    const out = [];
+    for (let r = 1; r < rows.length; r++) {
+      const row = rows[r], card = {};
+      for (const f of FIELDS) {
+        const idx = mapping[f.key];
+        const raw = idx === undefined || idx < 0 ? "" : (row[idx] ?? "");
+        card[f.key] = NUMERIC.has(f.key)
+          ? (f.key === "year" ? (parseInt(raw, 10) || "") : money(raw))
+          : String(raw).trim();
+      }
+      if (!card.player && !card.set) continue;
+      if (!card.qty) card.qty = 1;
+      if (!card.sport) card.sport = guessSport(card.set + " " + card.player);
+      out.push(card);
+    }
+    return out;
+  }
+
+  // ---------- Metrics ----------
+  const unitValue = c => c.market || c.listPrice || 0;
+
+  function summarize(cards) {
+    const s = {
+      lines: cards.length, cards: 0, cost: 0, market: 0, listed: 0,
+      gain: 0, roiPct: null, soldCount: 0, revenue: 0, soldCost: 0, profit: 0, marginPct: null,
+      uncosted: 0,
+    };
+    for (const c of cards) {
+      const q = c.qty || 1;
+      const sold = c.soldPrice > 0;
+      if (sold) {
+        s.soldCount += q;
+        s.revenue += c.soldPrice * q;
+        s.soldCost += c.cost * q;
+        continue; // sold cards leave the active inventory totals
+      }
+      s.cards += q;
+      s.cost += c.cost * q;
+      s.market += unitValue(c) * q;
+      s.listed += c.listPrice * q;
+      if (!c.cost) s.uncosted += q;
+    }
+    s.gain = s.market - s.cost;
+    s.roiPct = s.cost > 0 ? (s.gain / s.cost) * 100 : null;
+    s.profit = s.revenue - s.soldCost;
+    s.marginPct = s.revenue > 0 ? (s.profit / s.revenue) * 100 : null;
+    return s;
+  }
+
+  function groupBy(cards, key) {
+    const g = new Map();
+    for (const c of cards) {
+      if (c.soldPrice > 0) continue;
+      const k = String((typeof key === "function" ? key(c) : c[key]) || "Unknown");
+      const e = g.get(k) || { name: k, cards: 0, cost: 0, market: 0 };
+      const q = c.qty || 1;
+      e.cards += q; e.cost += c.cost * q; e.market += unitValue(c) * q;
+      g.set(k, e);
+    }
+    return [...g.values()].sort((a, b) => b.market - a.market);
+  }
+
+  function topCards(cards, n = 10) {
+    return cards.filter(c => !(c.soldPrice > 0))
+      .map(c => ({ ...c, total: unitValue(c) * (c.qty || 1) }))
+      .sort((a, b) => b.total - a.total).slice(0, n);
+  }
+
+  // Graded means a grading company or an explicit yes in the grade column. Raw, ungraded and condition words are not graded.
+  function isGraded(c) {
+    const g = String(c.grade || "").trim();
+    if (!g) return false;
+    if (/^(raw|ungraded|none|n\/a|no|false|nm|nm-mt|near mint|mint|ex|vg|lp|mp|hp|dmg)\b/i.test(g)) return false;
+    return /\b(psa|bgs|sgc|cgc|csg|hga|beckett|gem|pristine)\b/i.test(g) || /^(yes|true|y)$/i.test(g) || /^\d+(\.\d)?$/.test(g);
+  }
+
+  const BANDS = ["Under $5", "$5 - $24.99", "$25 - $99.99", "$100 - $499.99", "$500+"];
+  function bandOf(c) {
+    const p = c.listPrice || c.market || 0;
+    return p < 5 ? BANDS[0] : p < 25 ? BANDS[1] : p < 100 ? BANDS[2] : p < 500 ? BANDS[3] : BANDS[4];
+  }
+
+  function inventoryMetrics(cards) {
+    const m = { graded: { cards: 0, value: 0 }, raw: { cards: 0, value: 0 }, avgList: 0, medianList: 0, premiumPct: null, sellThrough: null };
+    const lines = [];
+    let lq = 0, lsum = 0, pl = 0, pm = 0;
+    for (const c of cards) {
+      if (c.soldPrice > 0) continue;
+      const q = c.qty || 1, b = isGraded(c) ? m.graded : m.raw;
+      b.cards += q; b.value += unitValue(c) * q;
+      if (c.listPrice > 0) { lq += q; lsum += c.listPrice * q; lines.push(c.listPrice); }
+      if (c.listPrice > 0 && c.market > 0) { pl += c.listPrice * q; pm += c.market * q; }
+    }
+    m.avgList = lq ? lsum / lq : 0;
+    lines.sort((a, b) => a - b);
+    const n = lines.length;
+    m.medianList = n ? (n % 2 ? lines[(n - 1) / 2] : (lines[n / 2 - 1] + lines[n / 2]) / 2) : 0;
+    m.premiumPct = pm > 0 ? (pl / pm - 1) * 100 : null;
+    const s = summarize(cards), total = s.cards + s.soldCount;
+    m.sellThrough = total ? (s.soldCount / total) * 100 : null;
+    return m;
+  }
+
+  // Views export: needs a header containing "view"/"visit"/"impression". A date column means store traffic; a card column means per-card views.
+  function parseViews(rows) {
+    if (!rows || rows.length < 2) return null;
+    const h = rows[0].map(norm);
+    const find = re => h.findIndex(x => re.test(x));
+    const v = find(/view|visit|impression|hits/);
+    if (v < 0) return null;
+    const d = find(/date|day|week|month/);
+    const l = h.findIndex((x, i) => i !== v && i !== d && /card|player|name|title|listing|item|product/.test(x));
+    const out = [];
+    for (let r = 1; r < rows.length; r++) {
+      const row = rows[r];
+      out.push({ date: d >= 0 ? String(row[d] || "").trim() : "", label: l >= 0 ? String(row[l] || "").trim() : "", views: money(row[v]) });
+    }
+    return out.filter(x => x.views || x.date || x.label);
+  }
+
+  return { parseCSV, FIELDS, guessMapping, toCards, summarize, groupBy, topCards, money, unitValue, isGraded, BANDS, bandOf, inventoryMetrics, parseViews };
+});
+
+</script>
+<script>
+/* SkrillaKards UI. State lives in localStorage; no backend. */
+(function () {
+  "use strict";
+  const KEY = "skrillakards.v1";
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const usd = n => (n < 0 ? "-" : "") + "$" + Math.abs(n).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const pct = n => (n === null ? "n/a" : (n >= 0 ? "+" : "") + n.toFixed(1) + "%");
+  const TYPES = { sheet: "Google Sheet", bsc: "BuySportsCards", collx: "Collx", other: "CSV" };
+
+  let state = load();
+  let active = "overview";
+  let sort = { key: "market", desc: true };
+  let query = "";
+  let subTab = "inventory";
+  let editingId = null;
+  let pending = null; // { sourceId, rows }
+
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || { sources: [] }; }
+    catch (e) { return { sources: [] }; }
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); }
+    catch (e) { toast("Could not save: browser storage is full or blocked."); }
+  }
+  function toast(msg) {
+    const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 4200);
+  }
+  // The page runs in a sandbox that blocks confirm(), so confirmations use an in-page dialog.
+  let askFn = null;
+  function ask(msg, label, fn) {
+    $("#askMsg").textContent = msg; $("#askOk").textContent = label; askFn = fn; $("#dlgAsk").showModal();
+  }
+  $("#formAsk").addEventListener("submit", e => {
+    if (e.submitter && e.submitter.value === "ok" && askFn) { const f = askFn; askFn = null; f(); }
+  });
+  const uid = () => Math.random().toString(36).slice(2, 9);
+  const src = id => state.sources.find(s => s.id === id);
+
+  // ---------- Rendering ----------
+  function render() {
+    const tabs = $("#tabs");
+    tabs.innerHTML = tabBtn("overview", "Overview", "") +
+      state.sources.map(s => tabBtn(s.id, s.name, (s.cards || []).length)).join("");
+    tabs.querySelectorAll(".tab").forEach(b => b.onclick = () => { active = b.dataset.id; query = ""; subTab = "inventory"; render(); });
+    if (active !== "overview" && !src(active)) active = "overview";
+    active === "overview" ? renderOverview() : renderSource(src(active));
+  }
+  const tabBtn = (id, name, n) =>
+    `<button class="tab ${id === active ? "active" : ""}" data-id="${esc(id)}" role="tab">${esc(name)}${n !== "" ? `<small>${n}</small>` : ""}</button>`;
+
+  function tiles(s) {
+    const g = s.gain >= 0 ? "pos" : "neg";
+    return `<div class="tiles">
+      <div class="tile"><div class="k">Cards in stock</div><div class="v">${s.cards.toLocaleString()}</div><div class="s">${s.lines} lines</div></div>
+      <div class="tile"><div class="k">Cost basis</div><div class="v">${usd(s.cost)}</div>${s.uncosted ? `<div class="s">${s.uncosted} cards missing cost</div>` : ""}</div>
+      <div class="tile"><div class="k">Market value</div><div class="v">${usd(s.market)}</div><div class="s">uses list price if no market value</div></div>
+      <div class="tile"><div class="k">Unrealized gain</div><div class="v ${g}">${usd(s.gain)}</div><div class="s">${pct(s.roiPct)}</div></div>
+      <div class="tile"><div class="k">Listed value</div><div class="v">${usd(s.listed)}</div></div>
+      <div class="tile"><div class="k">Sold</div><div class="v">${s.soldCount}</div><div class="s">${usd(s.revenue)} revenue</div></div>
+      <div class="tile"><div class="k">Realized profit</div><div class="v ${s.profit >= 0 ? "pos" : "neg"}">${usd(s.profit)}</div><div class="s">margin ${pct(s.marginPct)} (before fees)</div></div>
+    </div>`;
+  }
+
+  function groupTable(title, rows) {
+    if (!rows.length) return "";
+    return `<div><h3>${esc(title)}</h3><div class="tablewrap"><table>
+      <thead><tr><th>${esc(title.replace("By ", ""))}</th><th class="num">Cards</th><th class="num">Cost</th><th class="num">Value</th><th class="num">Gain</th></tr></thead>
+      <tbody>${rows.slice(0, 25).map(r => `<tr><td>${esc(r.name)}</td><td class="num">${r.cards}</td><td class="num">${usd(r.cost)}</td><td class="num">${usd(r.market)}</td>
+      <td class="num ${r.market - r.cost >= 0 ? "pos" : "neg"}">${usd(r.market - r.cost)}</td></tr>`).join("")}</tbody></table></div></div>`;
+  }
+
+  function breakdowns(cards) {
+    return `<div class="two">${groupTable("By Sport", Core.groupBy(cards, "sport"))}${groupTable("By Year", Core.groupBy(cards, "year"))}
+      ${groupTable("By Set", Core.groupBy(cards, "set"))}${groupTable("By Grade", Core.groupBy(cards, "grade"))}</div>`;
+  }
+
+  function renderOverview() {
+    const all = state.sources.flatMap(s => s.cards || []);
+    if (!state.sources.length) {
+      $("#view").innerHTML = `<div class="empty"><h2>Welcome to SkrillaCards</h2>
+        <p>Add your first source: a Google Sheet, your BuySportsCards or Collx store, or any CSV.</p>
+        <button class="primary" id="emptyAdd">+ Add source</button></div>`;
+      $("#emptyAdd").onclick = () => openSource(null);
+      return;
+    }
+    const perSource = state.sources.map(s => ({ s, m: Core.summarize(s.cards || []) }));
+    $("#view").innerHTML = `${tiles(Core.summarize(all))}
+      <h3>Sources compared</h3><div class="tablewrap"><table>
+      <thead><tr><th>Source</th><th>Type</th><th class="num">Cards</th><th class="num">Cost</th><th class="num">Value</th><th class="num">Gain</th><th class="num">Sold</th><th class="num">Profit</th><th>Last import</th></tr></thead>
+      <tbody>${perSource.map(({ s, m }) => `<tr><td>${esc(s.name)}</td><td>${TYPES[s.type]}</td><td class="num">${m.cards}</td><td class="num">${usd(m.cost)}</td>
+        <td class="num">${usd(m.market)}</td><td class="num ${m.gain >= 0 ? "pos" : "neg"}">${usd(m.gain)}</td><td class="num">${m.soldCount}</td>
+        <td class="num ${m.profit >= 0 ? "pos" : "neg"}">${usd(m.profit)}</td><td>${s.updated ? new Date(s.updated).toLocaleString() : "never"}</td></tr>`).join("")}</tbody></table></div>
+      <h3>Top 10 cards by value</h3>${cardTable(Core.topCards(all, 10), false)}
+      ${breakdowns(all)}`;
+  }
+
+  const COLS = [
+    ["player", "Player / Card"], ["year", "Year", 0], ["set", "Set"], ["number", "#"], ["sport", "Sport"], ["grade", "Grade"],
+    ["qty", "Qty", 1], ["cost", "Cost", 1], ["listPrice", "List", 1], ["market", "Market", 1], ["soldPrice", "Sold", 1],
+  ];
+  function cardTable(cards, sortable = true, cols = COLS) {
+    if (!cards.length) return `<div class="empty">No cards to show.</div>`;
+    const money = new Set(["cost", "listPrice", "market", "soldPrice"]);
+    return `<div class="tablewrap"><table><thead><tr>${cols.map(([k, l, n]) =>
+      `<th data-k="${k}" class="${n ? "num" : ""} ${sortable && sort.key === k ? "sorted" + (sort.desc ? " desc" : "") : ""}">${l}</th>`).join("")}</tr></thead>
+      <tbody>${cards.map(c => `<tr class="${c.soldPrice > 0 ? "sold" : ""}">${cols.map(([k, , n]) =>
+      `<td class="${n ? "num" : ""}">${money.has(k) ? (c[k] ? usd(c[k]) : "") : esc(c[k])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  }
+
+  function renderSource(s) {
+    const cards = s.cards || [];
+    const q = query.toLowerCase();
+    const rowsAll = cards.map(c => ({ ...c, graded: Core.isGraded(c) ? "Yes" : "No", status: c.soldPrice > 0 ? "Sold" : "In stock" }));
+    let shown = q ? rowsAll.filter(c => [c.player, c.team, c.brand, c.set, c.year, c.sport, c.grade, c.number, c.notes].join(" ").toLowerCase().includes(q)) : rowsAll.slice();
+    const k = sort.key, str = typeof (rowsAll[0] || {})[k] === "string";
+    shown.sort((a, b) => {
+      const x = a[k] ?? "", y = b[k] ?? "";
+      const r = str ? String(x).localeCompare(String(y), undefined, { numeric: true }) : (x || 0) - (y || 0);
+      return sort.desc ? -r : r;
+    });
+    $("#view").innerHTML = `
+      <div class="source-head"><h2 style="margin:0">${esc(s.name)}</h2><span class="badge">${TYPES[s.type]}</span>
+        ${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">Open ↗</a>` : ""}
+        <span class="meta">${s.updated ? "Last import " + new Date(s.updated).toLocaleString() : "No data yet"}</span></div>
+      <div class="bar">
+        <button class="primary" id="bFile">Import CSV file</button>
+        <button id="bPaste">Paste CSV</button>
+        ${s.mapping ? `<button class="ghost" id="bRemap">Remap columns</button>` : ""}
+        <button class="ghost" id="bEdit">Edit</button>
+        <button class="ghost danger" id="bDel">Delete</button>
+      </div>
+      ${s.type === "sheet" ? `<div class="note"><b>Updating from Google Sheets.</b> In your sheet, select the cells and copy them, then press <b>Paste CSV</b>. Or use File → Download → CSV in Sheets and press <b>Import CSV file</b>. Import again any time to refresh. Your column mapping is remembered.</div>` : ""}
+      ${s.type === "bsc" || s.type === "collx" ? `<div class="note"><b>Updating from ${TYPES[s.type]}.</b> I couldn't find a public API and the store page loads its listings with JavaScript, so export your inventory CSV from the seller dashboard and press <b>Import CSV file</b> (or copy the table and press <b>Paste CSV</b>). Your column mapping is remembered.</div>` : ""}
+      ${subNav()}
+      ${subTab === "views" ? viewsView(s) : !cards.length ? `<div class="empty">No data imported yet.</div>` : subTab === "metrics" ? metricsView(cards) : subTab === "sold" ? soldView(shown, cards) : inventoryView(shown, cards.length)}`;
+
+    const on = (id, fn) => { const el = $(id); if (el) el.onclick = fn; };
+    on("#bFile", () => { pending = { sourceId: s.id }; $("#fileCsv").value = ""; $("#fileCsv").click(); });
+    on("#bPaste", () => { pending = { sourceId: s.id }; $("#dlgPaste").showModal(); });
+    on("#bRemap", () => { if (s.lastRows) startMapping(s, s.lastRows, true); else toast("Import data once first, then you can remap."); });
+    on("#bEdit", () => openSource(s));
+    on("#bDel", () => ask(`Delete "${s.name}" and its imported data?`, "Delete", () => {
+      state.sources = state.sources.filter(x => x.id !== s.id); active = "overview"; save(); render();
+    }));
+    document.querySelectorAll(".sub").forEach(b => b.onclick = () => { subTab = b.dataset.sub; renderSource(s); });
+    on("#vFile", () => { pending = { sourceId: s.id, kind: "views" }; $("#fileCsv").value = ""; $("#fileCsv").click(); });
+    on("#vPaste", () => { pending = { sourceId: s.id, kind: "views" }; $("#dlgPaste").showModal(); });
+    on("#vClear", () => { delete s.views; save(); renderSource(s); });
+    const se = $("#search"); if (se) se.oninput = e => { query = e.target.value; const p = e.target.selectionStart; renderSource(s); const n = $("#search"); n.focus(); n.setSelectionRange(p, p); };
+    document.querySelectorAll("th[data-k]").forEach(th => th.onclick = () => {
+      sort = { key: th.dataset.k, desc: sort.key === th.dataset.k ? !sort.desc : true }; renderSource(s);
+    });
+  }
+
+  // ---------- Source sub-tabs: Inventory, Sold, Metrics, Views ----------
+  const INV_COLS = [["player", "Player"], ["team", "Team"], ["sport", "Sport"], ["brand", "Brand"], ["set", "Set"], ["year", "Year"],
+    ["grade", "Grade"], ["graded", "Graded"], ["qty", "Qty", 1], ["cost", "Cost", 1], ["listPrice", "List price", 1],
+    ["market", "Market", 1], ["soldPrice", "Sold price", 1], ["status", "Status"]];
+  const SOLD_COLS = [["player", "Player"], ["team", "Team"], ["sport", "Sport"], ["brand", "Brand"], ["set", "Set"], ["year", "Year"],
+    ["graded", "Graded"], ["qty", "Qty", 1], ["cost", "Cost", 1], ["soldPrice", "Sold price", 1]];
+  const SUBS = [["inventory", "Inventory"], ["sold", "Sold"], ["metrics", "Metrics"], ["views", "Views"]];
+  const subNav = () => `<div class="subtabs">${SUBS.map(([k, l]) => `<button class="sub ${subTab === k ? "active" : ""}" data-sub="${k}">${l}</button>`).join("")}</div>`;
+  const searchBar = (n, total) => `<div class="bar"><input class="grow" id="search" type="search" placeholder="Search player, team, brand, set, year, grade…" value="${esc(query)}"><span class="meta">${n} of ${total} lines</span></div>`;
+  const tile = (k, v, sub, cls) => `<div class="tile"><div class="k">${k}</div><div class="v ${cls || ""}">${v}</div>${sub ? `<div class="s">${sub}</div>` : ""}</div>`;
+
+  function inventoryView(rows, total) {
+    return searchBar(rows.length, total) + cardTable(rows, true, INV_COLS);
+  }
+
+  function soldView(rows, cards) {
+    const s = Core.summarize(cards);
+    if (!s.soldCount) return `<div class="note"><b>No sold cards yet.</b> A card shows here when its row has a Sold price. If your export lists only cards still for sale, add a Sold price column, or import your sales report into this source.</div>`;
+    const sold = rows.filter(c => c.soldPrice > 0);
+    return `<div class="tiles">${tile("Cards sold", s.soldCount)}${tile("Revenue", usd(s.revenue))}${tile("Cost of sold", usd(s.soldCost))}
+      ${tile("Realized profit", usd(s.profit), "margin " + pct(s.marginPct) + " (before fees)", s.profit >= 0 ? "pos" : "neg")}</div>
+      ${searchBar(sold.length, s.lines - cards.filter(c => !(c.soldPrice > 0)).length)}${cardTable(sold, true, SOLD_COLS)}`;
+  }
+
+  function metricsView(cards) {
+    const s = Core.summarize(cards), m = Core.inventoryMetrics(cards);
+    const extra = `<div class="tiles" style="margin-top:12px">
+      ${tile("Graded cards", m.graded.cards, usd(m.graded.value) + " value")}${tile("Raw cards", m.raw.cards, usd(m.raw.value) + " value")}
+      ${tile("Avg list price", usd(m.avgList), "per card")}${tile("Median list price", usd(m.medianList), "per line")}
+      ${tile("List vs market", m.premiumPct === null ? "n/a" : pct(m.premiumPct), "cards with both prices")}
+      ${tile("Sell-through", m.sellThrough === null ? "n/a" : m.sellThrough.toFixed(1) + "%", s.soldCount + " sold of " + (s.cards + s.soldCount))}</div>`;
+    const bands = Core.groupBy(cards, Core.bandOf).sort((a, b) => Core.BANDS.indexOf(a.name) - Core.BANDS.indexOf(b.name));
+    return tiles(s) + extra + `<h3>Top 10 cards by value</h3>${cardTable(Core.topCards(cards, 10), false)}
+      <div class="two">${groupTable("By Sport", Core.groupBy(cards, "sport"))}${groupTable("By Team", Core.groupBy(cards, "team"))}
+      ${groupTable("By Brand", Core.groupBy(cards, "brand"))}${groupTable("By Set", Core.groupBy(cards, "set"))}
+      ${groupTable("By Year", Core.groupBy(cards, "year"))}${groupTable("By Graded / Raw", Core.groupBy(cards, c => Core.isGraded(c) ? "Graded" : "Raw"))}
+      ${groupTable("By Grade", Core.groupBy(cards, "grade"))}${groupTable("By Price Band", bands)}</div>`;
+  }
+
+  function viewsView(s) {
+    const rows = (s.views && s.views.rows) || [];
+    const btns = `<div class="bar"><button class="primary" id="vFile">Import views CSV</button><button id="vPaste">Paste views</button>
+      ${rows.length ? `<button class="ghost danger" id="vClear">Clear</button>` : ""}</div>`;
+    const note = `<div class="note"><b>Store and card views.</b> BuySportsCards doesn't publish view counts on your public store, and I can't read your seller account from here. If your seller dashboard shows views, export or copy that table and import it here. It needs a column with "views" in its header, plus a date column (store traffic over time) or a card or player column (views per card).</div>`;
+    if (!rows.length) return btns + note;
+    const total = rows.reduce((a, r) => a + r.views, 0);
+    const dated = rows.some(r => r.date), labeled = rows.some(r => r.label);
+    const list = labeled && !dated ? rows.slice().sort((a, b) => b.views - a.views) : rows;
+    const top = labeled ? rows.slice().sort((a, b) => b.views - a.views)[0] : null;
+    return btns + `<div class="tiles">${tile("Total views", total.toLocaleString())}${tile(dated ? "Dates" : "Rows", rows.length)}
+      ${dated ? tile("Avg per date", Math.round(total / rows.length).toLocaleString()) : ""}${top ? tile("Most viewed", esc(top.label || "n/a"), top.views.toLocaleString() + " views") : ""}</div>
+      <div class="tablewrap" style="margin-top:14px"><table><thead><tr>${dated ? "<th>Date</th>" : ""}${labeled ? "<th>Card</th>" : ""}<th class="num">Views</th>${labeled ? `<th class="num">Share</th>` : ""}</tr></thead>
+      <tbody>${list.map(r => `<tr>${dated ? `<td>${esc(r.date)}</td>` : ""}${labeled ? `<td>${esc(r.label)}</td>` : ""}<td class="num">${r.views.toLocaleString()}</td>${labeled ? `<td class="num">${total ? (r.views / total * 100).toFixed(1) + "%" : ""}</td>` : ""}</tr>`).join("")}</tbody></table></div>
+      <p class="hint">Imported ${new Date(s.views.updated).toLocaleString()}</p>`;
+  }
+
+  function importViews(s, rows) {
+    const v = Core.parseViews(rows);
+    if (!v || !v.length) return toast("I couldn't find a column with \"views\" in its header.");
+    s.views = { rows: v, updated: Date.now() }; subTab = "views"; save(); render();
+    toast(`Imported ${v.length} view rows.`);
+  }
+
+  // ---------- Source dialog ----------
+  const HINTS = {
+    sheet: "Save the sheet link for quick access. Data comes in by pasting the cells or importing the sheet as CSV.",
+    bsc: "Save your store link for quick access. Data comes from your inventory CSV export.",
+    collx: "Save your store link for quick access. Data comes from your inventory CSV export.",
+    other: "Use this for any other list. Import by CSV file or paste.",
+  };
+  function openSource(s) {
+    editingId = s ? s.id : null;
+    const f = $("#formSource");
+    $("#srcTitle").textContent = s ? "Edit source" : "Add source";
+    f.name.value = s ? s.name : ""; f.type.value = s ? s.type : "sheet"; f.url.value = s ? s.url || "" : "";
+    $("#srcHint").textContent = HINTS[f.type.value];
+    f.type.onchange = () => $("#srcHint").textContent = HINTS[f.type.value];
+    $("#dlgSource").showModal();
+  }
+  $("#formSource").addEventListener("submit", e => {
+    if (e.submitter && e.submitter.value !== "ok") return;
+    const f = e.target, data = { name: f.name.value.trim(), type: f.type.value, url: f.url.value.trim() };
+    if (!data.name) return;
+    if (editingId) Object.assign(src(editingId), data);
+    else { const s = { id: uid(), cards: [], ...data }; state.sources.push(s); active = s.id; }
+    save(); render();
+  });
+  $("#btnAdd").onclick = () => openSource(null);
+
+  // ---------- Import ----------
+  $("#fileCsv").onchange = async e => {
+    const f = e.target.files[0]; if (!f || !pending) return;
+    const rows = Core.parseCSV(await f.text());
+    pending.kind === "views" ? importViews(src(pending.sourceId), rows) : startMapping(src(pending.sourceId), rows);
+  };
+  $("#formPaste").addEventListener("submit", e => {
+    if (e.submitter && e.submitter.value !== "ok") return;
+    const text = e.target.csv.value; e.target.csv.value = "";
+    if (!text.trim() || !pending) return;
+    const rows = Core.parseCSV(text);
+    pending.kind === "views" ? importViews(src(pending.sourceId), rows) : startMapping(src(pending.sourceId), rows);
+  });
+
+  function startMapping(s, rows, forceDialog) {
+    if (!s) return;
+    if (rows.length < 2) return toast("That file has no data rows.");
+    const guess = Core.guessMapping(rows[0]);
+    const prior = s.mapping && s.mapping.headers && s.mapping.headers.join("|") === rows[0].join("|") ? s.mapping.map : null;
+    pending = { sourceId: s.id, rows };
+    if (prior && !forceDialog) return finishImport(prior);
+    const map = prior || guess;
+    const opts = ['<option value="-1">(none)</option>'].concat(rows[0].map((h, i) => `<option value="${i}">${esc(h || "Column " + (i + 1))}</option>`)).join("");
+    $("#mapGrid").innerHTML = Core.FIELDS.map(f => `<label>${f.label}<select data-f="${f.key}">${opts}</select></label>`).join("");
+    $("#mapGrid").querySelectorAll("select").forEach(sel => sel.value = map[sel.dataset.f] ?? -1);
+    $("#mapPreview").innerHTML = `Preview of first row: <code>${esc(rows[1].slice(0, 8).join(" | "))}</code>`;
+    $("#dlgMap").showModal();
+  }
+  $("#formMap").addEventListener("submit", e => {
+    if (e.submitter && e.submitter.value !== "ok") return;
+    const map = {};
+    $("#mapGrid").querySelectorAll("select").forEach(sel => { if (+sel.value >= 0) map[sel.dataset.f] = +sel.value; });
+    finishImport(map);
+  });
+  function finishImport(map) {
+    const s = src(pending.sourceId), rows = pending.rows;
+    s.cards = Core.toCards(rows, map);
+    s.mapping = { headers: rows[0], map };
+    s.lastRows = rows.length <= 5000 ? rows : null; // keep for remapping unless huge
+    s.updated = Date.now();
+    save(); render();
+    toast(`Imported ${s.cards.length} card lines into ${s.name}.`);
+  }
+
+  // ---------- Backup ----------
+  // Downloads are blocked in the sandbox, so a backup is text you copy and keep (a note, an email to yourself).
+  $("#btnBackup").onclick = () => {
+    $("#backupText").value = JSON.stringify(state, (k, v) => k === "lastRows" ? undefined : v);
+    $("#dlgBackup").showModal();
+  };
+  $("#btnCopyBackup").onclick = async () => {
+    const ta = $("#backupText");
+    try { await navigator.clipboard.writeText(ta.value); toast("Backup copied."); }
+    catch (e) { ta.select(); toast("Press Ctrl/Cmd+C to copy the selected text."); }
+  };
+  $("#btnRestore").onclick = () => { $("#restoreText").value = ""; $("#fileRestore").value = ""; $("#dlgRestore").showModal(); };
+  $("#fileRestore").onchange = async e => { const f = e.target.files[0]; if (f) $("#restoreText").value = await f.text(); };
+  $("#formRestore").addEventListener("submit", e => {
+    if (e.submitter && e.submitter.value !== "ok") return;
+    const text = $("#restoreText").value.trim();
+    if (!text) return;
+    let d;
+    try {
+      d = JSON.parse(text);
+      if (!d || !Array.isArray(d.sources)) throw new Error("not a SkrillaKards backup");
+    } catch (err) { return toast("Restore failed: " + err.message); }
+    setTimeout(() => ask("Replace everything in this browser with the backup?", "Replace", () => {
+      state = d; active = "overview"; save(); render(); toast("Backup restored.");
+    }), 0);
+  });
+
+  render();
+})();
+
+</script>
+
+<style>:root:root:root{color-scheme:dark;--bg:#15171c;--panel:#1e2128;--panel2:#262a33;--line:#343945;--text:#e8e6e3;--muted:#9aa0ab;--accent:#f0a640}</style></body></html>
