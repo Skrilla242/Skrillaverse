@@ -21,7 +21,7 @@
   function route() {
     const app = apps.find(a => location.hash === "#app/" + a.id);
     if (app && !frames[app.id]) {
-      frames[app.id] = el("iframe", { src: "apps/" + app.id + "/index.html", title: app.name });
+      frames[app.id] = el("iframe", { src: "apps/" + app.id + "/index.html", title: app.name, allow: "clipboard-write; web-share" });
       $("viewer").append(frames[app.id]);
     }
     for (const id in frames) frames[id].hidden = !app || id !== app.id;

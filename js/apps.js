@@ -5,8 +5,8 @@
   const count = (n, one, many) => n + " " + (n === 1 ? one : many);
   window.SKRILLA_LINK = { name: "SkrillaKards", url: "https://skrilla242.github.io/skrillakards-website/#stores" };
   window.SKRILLA_APPS = [
-    { id: "skrillacards", name: "SkrillaCards", tag: "Cards", description: "Track card inventory, sales and profit from your CSV exports.",
-      summary: () => { const s = saved("skrillakards.v1").sources || []; return count(s.reduce((a, x) => a + (x.cards || []).length, 0), "card line", "card lines") + " from " + count(s.length, "source", "sources"); } },
+    { id: "skrillacards", name: "SkrillaCards", tag: "Games", description: "Card games: Hearts, Spades, Rummy, Solitaire and more. Invite friends to Hearts.",
+      summary: () => "Play with chips, no real money" },
     { id: "skrillainvestments", name: "SkrillaInvestments", tag: "Stocks", description: "Stock screener with range view and analyst ratings. Not financial advice.",
       summary: () => "Load a tickers CSV to run it" },
     { id: "skrillabbq", name: "SkrillaBBQ", tag: "BBQ", description: "Recipe box, videos, creators and grill cleaning.",
