@@ -8,7 +8,7 @@
     { id: "skrillacards", name: "SkrillaCards", tag: "Games", description: "Card games: Hearts, Spades, Rummy, Solitaire and more. Invite friends to Hearts.",
       summary: () => "Play with chips, no real money" },
     { id: "skrillainvestments", name: "SkrillaInvestments", tag: "Stocks", description: "Stock screener with range view and analyst ratings. Not financial advice.",
-      summary: () => "Load a tickers CSV to run it" },
+      summary: () => "Choose Alpaca or a Google Sheet" },
     { id: "skrillabbq", name: "SkrillaBBQ", tag: "BBQ", description: "Recipe box, videos, creators and grill cleaning.",
       summary: () => count(Object.keys(saved("skrillaverse.recipes")).length, "recipe", "recipes") + " of your own saved" },
     { id: "skrillabeverages", name: "SkrillaBeverages", tag: "Drinks", description: "Whiskey and bourbon tasting journal.",
