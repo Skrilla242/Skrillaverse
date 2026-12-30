@@ -11,8 +11,8 @@
 <style>html{background:#15171c;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}body{margin:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}[hidden]{display:none!important}</style>
 <title>SkrillaCards</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="SkrillaGames is a free, ad-free card and dice game app with Klondike solitaire, FreeCell, Spider and Golf solitaire, Five Dice, Word Grid, minesweeper, a wagon trail survival game, Texas Hold’em, falling blocks, a 3D maze shooter, a talking retro computer, 10 card magic tricks, Spades, Hearts, Euchre, Gin Rummy, Rummy, Deuces, blackjack and craps. Play against computer opponents, read the rules and strategy tips, and ask for hints. Play chips only, no real money.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
+<meta name="claude:search" content="SkrillaGames is a free, ad-free game app with a Las Vegas look and selectable themes. It has card games, arcade games, puzzles and magic tricks, plus a casino floor with play chips: blackjack, Texas Hold’em, craps, roulette, slots, baccarat, video poker, three card poker and keno. A casino guide links to places in Las Vegas, Reno and California.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Limelight&family=VT323&display=swap">
 <style>
 /* Layout: one narrow column; lobby of game tiles, then a felt table with hints and tips below */
 :root{color-scheme:dark;--bg:#15171c;--panel:#1e2128;--panel2:#262a33;--line:#343945;--fg:#e8e6e3;--mute:#9aa0ab;--accent:#f0a640;--accent2:#d9822b;--tint:#3a2f1c;--on:#1a1a1a;--card:#fff;--red:#a12622;--bad:#e0565b;--black:#15171c;--back:#3a2f1c;--back2:#d9822b;
@@ -132,6 +132,39 @@ button,.tile{transition:border-color .15s,background .15s,transform .15s}
 .peg{background:#b97a3c;border:3px solid var(--line);border-radius:12px;padding:6px 8px 8px;color:#1a1208}.peg .who{display:flex;justify-content:space-between;margin:4px 0 2px}
 .holes{display:grid;grid-template-columns:repeat(30,1fr);gap:2px}.holes i{aspect-ratio:1;border-radius:50%;background:#6b4420}.holes i.on{background:#fff;box-shadow:0 0 0 2px var(--line)}.holes.p0 i.on{background:#ff4136}.holes.p1 i.on{background:#4dd35a}.holes i.was{background:#ffe8a8}.holes i:nth-child(5n){margin-right:1px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ---------- Vegas look; each theme only swaps these colours ---------- */
+:root,:root[data-skin=neon]{--bg:#120a24;--panel:#1d1238;--panel2:#291a4d;--line:#4a2f80;--fg:#fdf3ff;--mute:#b9a6d9;--accent:#ffd54a;--accent2:#ff3fa4;--glow:#34e7ff;--tint:#3b1a55;--on:#1b0b2b;--back:#5b1a78;--back2:#ff3fa4}
+:root[data-skin=felt]{--bg:#06301f;--panel:#0b4029;--panel2:#115235;--line:#2b7a54;--fg:#f6f1de;--mute:#a9cdb8;--accent:#ffd260;--accent2:#d4453a;--glow:#ffe9a8;--tint:#1d4a2c;--on:#1c1200;--back:#7c1f1f;--back2:#c0392b}
+:root[data-skin=roller]{--bg:#0b0a08;--panel:#17140f;--panel2:#221d15;--line:#4d4028;--fg:#f7f0e0;--mute:#b3a78c;--accent:#e8c468;--accent2:#b08a2e;--glow:#fff0c2;--tint:#2c2414;--on:#140f02;--back:#2c2414;--back2:#b08a2e}
+:root[data-skin=reno]{--bg:#2a1020;--panel:#3b1730;--panel2:#4c1f3b;--line:#80405a;--fg:#fff1e6;--mute:#dfb4ae;--accent:#ffb347;--accent2:#ff6b5b;--glow:#7fd8d0;--tint:#5a2436;--on:#2a0b10;--back:#8a2f45;--back2:#ff6b5b}
+:root[data-skin=store]{--bg:#15171c;--panel:#1e2128;--panel2:#262a33;--line:#343945;--fg:#e8e6e3;--mute:#9aa0ab;--accent:#f0a640;--accent2:#d9822b;--glow:#f0a640;--tint:#3a2f1c;--on:#1a1a1a;--back:#3a2f1c;--back2:#d9822b}
+body{background:radial-gradient(120% 420px at 50% 0,color-mix(in srgb,var(--accent2) 26%,transparent),transparent) no-repeat var(--bg);min-height:100vh}
+h1,h2,h3{font-family:Limelight,var(--disp);font-weight:400}
+h1 span,.hero h2 span{color:var(--accent);text-shadow:0 0 6px var(--accent2),0 0 16px var(--accent2)}
+header{border-bottom:2px solid var(--accent);box-shadow:0 0 14px color-mix(in srgb,var(--accent2) 60%,transparent)}
+.marquee{margin:12px 0 14px;padding:9px;border-radius:16px;background:radial-gradient(circle,var(--accent) 2.6px,transparent 3.4px) 0 0/15px 15px,var(--panel2);animation:chase 1.2s steps(2) infinite;box-shadow:0 0 22px color-mix(in srgb,var(--accent2) 55%,transparent)}
+@keyframes chase{to{background-position:15px 0,0 0}}
+.marquee>div{background:var(--panel);border:2px solid var(--accent2);border-radius:10px;padding:14px 12px;text-align:center}
+.marquee h2{font-size:28px;line-height:1.2;margin:6px 0}.marquee p{margin:0;color:var(--mute)}.marquee .eyebrow{color:var(--glow)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}.tabs button{padding:10px 4px}.tabs button.pri{box-shadow:0 0 14px var(--accent2)}
+.tile:hover{box-shadow:0 0 16px color-mix(in srgb,var(--glow) 55%,transparent);border-color:var(--glow)}.tile i{color:var(--glow)}
+button.pri{box-shadow:0 0 10px color-mix(in srgb,var(--accent) 45%,transparent)}
+.themes{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}.themes button{display:flex;align-items:center;gap:6px;font-size:13px;padding:6px 10px}.themes [aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 8px var(--accent)}
+.sw{width:14px;height:14px;border-radius:50%;border:1px solid #fff8}.sw-neon{background:linear-gradient(135deg,#ff3fa4 50%,#34e7ff 50%)}.sw-felt{background:linear-gradient(135deg,#115235 50%,#d4453a 50%)}.sw-roller{background:linear-gradient(135deg,#0b0a08 50%,#e8c468 50%)}.sw-reno{background:linear-gradient(135deg,#ff6b5b 50%,#ffb347 50%)}.sw-store{background:linear-gradient(135deg,#15171c 50%,#f0a640 50%)}
+.wheel{width:96px;height:96px;margin:6px auto;border-radius:50%;display:grid;place-items:center;font:700 30px var(--disp);border:8px double var(--accent);background:var(--panel)}
+.wheel.rd,button.rn.rd{background:#b3222b;color:#fff}.wheel.bk,button.rn.bk{background:#101014;color:#fff}.wheel.g,button.rn.g{background:#127a46;color:#fff}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;max-width:330px;margin:3px auto}.nums.zero{grid-template-columns:1fr 1fr}
+.outs{display:grid;grid-template-columns:repeat(2,1fr);gap:3px;max-width:330px;margin:3px auto}.outs.three{grid-template-columns:repeat(3,1fr)}
+button.rn{position:relative;padding:6px 2px;min-height:36px}button.rn small{position:absolute;right:2px;top:-3px;font:800 11px var(--body);background:var(--accent);color:var(--on);border-radius:9px;padding:0 5px}
+.reels{display:grid;grid-template-columns:repeat(3,84px);gap:8px;justify-content:center;padding:12px;margin:8px auto;width:max-content;max-width:100%;border:4px solid var(--accent);border-radius:16px;background:var(--panel2);box-shadow:0 0 20px var(--accent2)}
+.reels span{height:96px;display:grid;place-items:center;background:#fff;color:#111;border-radius:8px;font-size:44px;animation:drop .35s ease-out}
+.reels span[style*="--d:1"]{animation-name:drop2}.reels .bar{font:900 26px var(--disp)}.reels .seven{font:900 58px Georgia,serif;color:#c4161c}
+@keyframes drop{from{transform:translateY(-22px);opacity:.3}}@keyframes drop2{from{transform:translateY(-22px);opacity:.3}}
+table.pay td{padding:1px 6px;text-align:left}table.pay td+td{text-align:right}tr.hit td{background:var(--accent);color:var(--on)}
+.vp{display:grid;grid-template-columns:repeat(5,minmax(0,62px));gap:5px;justify-content:center;margin-top:10px;text-align:center}.vp>div>span{font:700 11px var(--mono);color:var(--accent)}
+.keno{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;margin-top:8px}.keno button{padding:0;aspect-ratio:1;min-width:0;font-size:12px}.keno button.d{background:var(--accent2);color:#fff}.keno button.p{border:2px solid var(--accent);color:var(--accent)}.keno button.p.d{background:var(--accent);color:var(--on)}
+.place{border:1px solid var(--line);border-left:0;border-right:0;border-bottom:0;padding:12px 0}.place h4{margin:0;font:400 1.15rem Limelight,var(--disp);color:var(--accent)}.place span{font-size:12px;color:var(--glow);text-transform:uppercase;letter-spacing:.6px}.place p{margin:4px 0}
+@media (prefers-reduced-motion:reduce){.marquee,.reels span{animation:none}}
 </style>
 <div id="app"></div>
 <script src="peerjs.min.js"></script>
@@ -179,7 +212,13 @@ INFO.run={name:'Raccoon Run',icon:'⇅',sub:'Fetch snacks, dodge traffic',rules:
 INFO.chase={name:'Cheese Chase',icon:'◔',sub:'Mouse, maze and cats',rules:['Guide your mouse through the cellar and collect every piece of cheese.','Cats prowl the maze. Touching one costs a life.','Grab a bell to startle the cats. While they are pale they run away, and bumping one sends it home for bonus points.','Clearing all the cheese starts a new cellar with a new layout and quicker cats.','You have 3 lives. Tap the arrows, swipe on the picture, or use arrow keys.'],tips:['Press your next turn early. The mouse takes it at the next opening.','Save bells for when cats close in.','Clear corners and dead ends while the cats are far away.','Loops let you lead a cat in circles.']};
 INFO.pyramid={name:'Pyramid',icon:'♦',sub:'Pairs that make 13',rules:['Goal: clear all 28 cards from the pyramid.','Remove two uncovered cards that add up to 13. Aces are 1, Jacks 11, Queens 12. A King is removed by itself.','A card is uncovered when both cards overlapping it below are gone.','Turn cards from the stock onto the waste. The top waste card can be paired with a pyramid card.','You can go through the stock 3 times.'],tips:['Work toward the cards that uncover the most.','Before pairing, check whether that partner is needed higher up.','When two cards could make a pair, keep the one whose partner is buried.','Remove Kings as soon as they are free.','Some deals cannot be won.']};
 INFO.cribbage={name:'Cribbage',icon:'♣',sub:'Peg your way to 121',rules:['You against the computer. First to 121 wins.','Each gets 6 cards and sends 2 to the crib, an extra hand that scores for the dealer. The deal alternates.','A cut card is turned up. A Jack gives the dealer 2 (his heels).','Play cards in turn, adding their values up to 31. Face cards count 10, Aces 1. If you cannot play, you say go.','While playing: making 15 or 31 scores 2, pairs score 2, 6 or 12, runs score their length, and a go or last card scores 1.','Then each hand is counted with the cut card, non-dealer first, then the crib: 2 per fifteen, 2 per pair, 1 per card in a run, 4 or 5 for a flush (the crib needs all 5), and 1 for the Jack of the cut suit (nobs).','Points are counted for you.'],tips:['Keep fives, pairs and cards in sequence.','Feed your own crib and starve the computer’s.','Do not lead a 5. Leading a card below 5 is safe.','Avoid leaving the count at 5 or 21.','Hold a low card for the end to win the go.']};
-const GROUPS=[['Card games',['solitaire','freecell','spider','golf','pyramid','hearts','spades','euchre','gin','rummy','deuces','cribbage','blackjack','holdem']],['Arcade games',['run','chase','stack','vault']],['Puzzles',['mines','words']],['Misc',['craps','dice','trail','doc']]];
+INFO.roulette={"name": "Roulette", "icon": "◎", "sub": "American wheel", "rules": ["The wheel has 1 to 36, plus 0 and 00.", "Pick a chip size, tap as many bets as you like, then spin.", "A single number pays 35 to 1. Dozens and columns pay 2 to 1. Red, black, odd, even, low and high pay 1 to 1.", "0 and 00 lose every outside bet."], "tips": ["The house edge is 5.26% on these bets.", "Outside bets win more often and swing less.", "Past spins do not change the next one.", "Look for single-zero tables in real casinos."]};
+INFO.slots={"name": "Slots", "icon": "7", "sub": "Three-reel classic", "rules": ["Set your bet and spin.", "Three matching symbols on the line pay the table amount times your bet.", "Two cherries pay 3 times your bet. These pays include your bet.", "Over the long run this machine pays back about 96%."], "tips": ["Every spin is independent; no machine is ever due.", "Set a loss limit before you sit down.", "Real machines vary widely in how much they pay back."]};
+INFO.baccarat={"name": "Baccarat", "icon": "♦", "sub": "Player or Banker", "rules": ["Bet on Player, Banker or Tie. The hand closest to 9 wins.", "Aces count 1, tens and face cards 0, and only the last digit of the total counts.", "A third card is drawn automatically by fixed rules.", "Banker wins pay 0.95 to 1, Player 1 to 1, Tie 8 to 1. A tie returns Player and Banker bets."], "tips": ["Banker is the best bet.", "Avoid the Tie.", "The results list does not predict the next hand."]};
+INFO.vpoker={"name": "Video Poker", "icon": "♠", "sub": "Jacks or Better", "rules": ["You get five cards. Tap the ones to keep, then draw.", "A pair of Jacks or better is the smallest winning hand.", "This is the 9/6 pay table: 9 for a full house and 6 for a flush, per chip bet.", "A royal flush with 5 coins pays 800 to 1."], "tips": ["Keep a high pair over four to a flush.", "Keep four to a royal flush over almost anything.", "A low pair beats holding a single high card.", "In a casino, look for machines marked 9/6."]};
+INFO.threecard={"name": "Three Card Poker", "icon": "♣", "sub": "Beat the dealer", "rules": ["Place an ante, and Pair Plus if you like. You and the dealer get three cards.", "Fold, or Play with a second bet equal to the ante.", "The dealer needs Queen high to qualify. If not, your ante pays 1 to 1 and Play is returned.", "A straight beats a flush here. Straights and better earn an ante bonus.", "Pair Plus pays on your hand alone: pair 1, flush 3, straight 6, three of a kind 30, straight flush 40."], "tips": ["Play Queen-6-4 or better; fold anything lower.", "Pair Plus has a bigger house edge than ante and play."]};
+INFO.keno={"name": "Keno", "icon": "⑳", "sub": "Pick your numbers", "rules": ["Pick 1 to 10 numbers from 80, or use Quick pick.", "The house draws 20 numbers.", "The more of yours are drawn, the more you win. The pay table depends on how many you picked."], "tips": ["The house edge in keno is very high.", "No number is hotter than another.", "Keep bets small."]};
+const GROUPS=[['Card games',['solitaire','freecell','spider','golf','pyramid','hearts','spades','euchre','gin','rummy','deuces','cribbage']],['Arcade games',['run','chase','stack','vault']],['Puzzles',['mines','words']],['Misc',['dice','trail','doc']],['Casino',['blackjack','holdem','craps','roulette','slots','baccarat','vpoker','threecard','keno']]];
 const ORDER=GROUPS.flatMap(x=>x[1]);
 if(ORDER.length!==Object.keys(INFO).length)console.warn('A game is missing from its category');
 const tile=k=>`<button class="tile" data-go="${k}"><i>${INFO[k].icon}</i><b>${INFO[k].name}</b><span>${INFO[k].sub}</span></button>`;
@@ -205,6 +244,7 @@ const mmss=n=>`${n/60|0}:${String(n%60).padStart(2,'0')}`;
 const BOARD={pyramid:{what:'Fastest wins',fmt:mmss},cribbage:{what:'Games won by the biggest margin',fmt:v=>'by '+v,high:1},run:{what:'Highest score',fmt:v=>v,high:1},chase:{what:'Highest score',fmt:v=>v,high:1},solitaire:{what:'Fastest wins',fmt:mmss},spider:{what:'Most suits, then fastest win',fmt:mmss,rank:1},mines:{what:'Hardest level, then fastest clear',fmt:mmss,rank:1},
 golf:{what:'Lowest 9-hole total',fmt:v=>v},hearts:{what:'Games won, lowest score first',fmt:v=>v+' pts'},spades:{what:'Games won by the biggest margin',fmt:v=>'by '+v,high:1},euchre:{what:'Games won by the biggest margin',fmt:v=>'by '+v,high:1},
 blackjack:{what:'Most chips reached',fmt:v=>money(v),high:1,best:1},craps:{what:'Most chips reached',fmt:v=>money(v),high:1,best:1},dice:{what:'Highest score',fmt:v=>v,high:1},words:{what:'Highest score',fmt:v=>v,high:1},holdem:{what:'Biggest stack reached',fmt:v=>v+' chips',high:1,best:1},stack:{what:'Highest score',fmt:v=>v,high:1},vault:{what:'Highest score clearing all floors',fmt:v=>v,high:1},trail:{what:'Highest score reaching California',fmt:v=>v,high:1},freecell:{what:'Fastest wins',fmt:mmss},gin:{what:'Matches won by the biggest margin',fmt:v=>'by '+v,high:1},rummy:{what:'Matches won by the biggest margin',fmt:v=>'by '+v,high:1},deuces:{what:'Matches won, lowest score first',fmt:v=>v+' pts'}};
+for(const k of['roulette','slots','baccarat','vpoker','threecard','keno'])BOARD[k]={what:'Most chips reached',fmt:v=>money(v),high:1,best:1};
 const order=k=>(a,b)=>(b.r||0)-(a.r||0)||(BOARD[k].high?b.v-a.v:a.v-b.v)||a.d-b.d;
 const merge=(k,a,b)=>{const seen=new Set();let l=[...a,...b].filter(e=>{const id=e.n+'|'+e.d+'|'+e.v;return !seen.has(id)&&seen.add(id)}).sort(order(k));
  if(BOARD[k].best){const names=new Set();l=l.filter(e=>!names.has(e.n)&&names.add(e.n))}return l.slice(0,10)};
@@ -214,7 +254,7 @@ function record(k,v,extra={}){const e=Object.assign({n:player,v,d:Date.now()},ex
  boards[k]=merge(k,boards[k]||[],[e]);if(JSON.stringify(boards[k])!==before){keep();push(k)}}
 /* called after every screen update; records a finished game once */
 function check(k){const g=G[k];if(!g||!player)return;
- if(k==='blackjack'||k==='craps'){const at=(boards[k]||[]).find(e=>e.n===player);if(chips>1000&&!(k==='blackjack'&&g.phase==='play')&&(!at||chips>at.v))record(k,chips);return}
+ if(['blackjack','craps','roulette','slots','baccarat','vpoker','threecard','keno'].includes(k)){const at=(boards[k]||[]).find(e=>e.n===player);if(chips>1000&&!(g.phase==='play'||g.phase==='draw')&&(!at||chips>at.v))record(k,chips);return}
  if(k==='holdem'){const at=(boards[k]||[]).find(e=>e.n===player);if(g.phase!=='bet'&&g.peak>1000&&(!at||g.peak>at.v))record(k,g.peak);return}
  if(!g.t0)g.t0=Date.now();if(g.rec)return;const secs=Math.max(1,Math.round((Date.now()-g.t0)/1000)),done=(v,x)=>{g.rec=true;record(k,v,x);sfx(k==='run'||k==='chase'||k==='stack'?'lose':'win')};
  if(k==='solitaire'&&g.f.every(f=>f.length===13))done(secs);
@@ -244,13 +284,13 @@ $.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='docForm'){d
   keep();if(view==='boards')render()},()=>{})})();
 
 /* ---------- shell ---------- */
-let view='lobby',ruleTab='solitaire',timer=null,hintText='',tipsOpen=false,rulesOpen=false;
+let tab='games',view='lobby',ruleTab='solitaire',timer=null,hintText='',tipsOpen=false,rulesOpen=false;
 const G={};
-function go(v){window.speechSynthesis&&speechSynthesis.cancel();if(v==='boards'&&BOARD[view])boardTab=view;if(!player&&v!=='lobby')v='lobby';editName=false;view=v;hintText='';tipsOpen=false;rulesOpen=false;clearTimeout(timer);if(GAMES[v]&&(G[v]===undefined||(v==='doc'&&!G.doc.safe)))GAMES[v].start();render();scrollTo(0,0)}
+function go(v){window.speechSynthesis&&speechSynthesis.cancel();if(v==='boards'&&BOARD[view])boardTab=view;if(!player&&v!=='lobby')v='lobby';editName=false;if(INFO[v])tab=GROUPS[4][1].includes(v)?'casino':'games';view=v;hintText='';tipsOpen=false;rulesOpen=false;clearTimeout(timer);if(GAMES[v]&&(G[v]===undefined||(v==='doc'&&!G.doc.safe)))GAMES[v].start();render();scrollTo(0,0)}
 /* ---------- card sounds, made in the browser so there are no files to load ---------- */
 let sfxOn=true,actx=null,noise=null,sfxSeen={view:'',cards:'',sel:''},sfxDeal=false;
 try{sfxOn=localStorage.getItem('skrilla-sfx')!=='0'}catch(e){}
-const isCardGame=v=>GROUPS[0][1].includes(v);
+const isCardGame=v=>GROUPS[0][1].includes(v)||['blackjack','holdem','baccarat','vpoker','threecard'].includes(v);
 function wake(){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;try{if(!actx){actx=new A();noise=actx.createBuffer(1,actx.sampleRate/4,actx.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}if(actx.state!=='running')actx.resume()}catch(e){}}
 for(const t of['pointerdown','pointerup','keydown'])addEventListener(t,wake,true);
 function swish(at,len,freq,vol){const n=actx.createBufferSource(),f=actx.createBiquadFilter(),g=actx.createGain(),t=actx.currentTime+at;n.buffer=noise;f.type='bandpass';f.frequency.value=freq;f.Q.value=.8;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+len);n.connect(f);f.connect(g);g.connect(actx.destination);n.start(t);n.stop(t+len)}
@@ -272,7 +312,7 @@ function sfxWatch(){const card=isCardGame(view),els=card?[...$.querySelectorAll(
 function render(){clearTimeout(timer);if(!isCardGame(view))sfxSeen.view=view;
  if(view==='lobby'&&(!player||editName)){$.innerHTML=`<header><div class="brandrow"><i class="logo" role="img" aria-label="SkrillaKards logo"></i><h1>Skrilla<span>Cards</span></h1></div><a class="shop" href="https://skrilla242.github.io/skrillakards-website/#stores" target="_blank" rel="noopener">Visit store</a></header><div class="row"><span class="eyebrow">Free · No ads · Play chips only</span></div>${nameForm()}`;return}
  if(view==='boards'){const b=BOARD[boardTab],l=boards[boardTab]||[];$.innerHTML=`<header><h2>Winner boards</h2><button data-go="lobby">Games</button></header><div class="row">${ORDER.filter(k=>BOARD[k]).map(k=>`<button ${k===boardTab?'class="pri" aria-pressed="true"':''} data-board="${k}">${INFO[k].name}</button>`).join('')}</div><h3>${INFO[boardTab].name} top 10</h3><p class="note">${b.what}</p>${l.length?`<table><thead><tr><th>#</th><th>Player</th><th>Result</th><th>Date</th></tr></thead><tbody>${l.map((e,i)=>`<tr><td>${i+1}</td><td>${esc(e.n)}</td><td>${esc(b.fmt(e.v))}${e.t?' ('+esc(e.t)+')':''}</td><td>${new Date(e.d).toLocaleDateString()}</td></tr>`).join('')}</tbody></table>`:'<p class="note">No winners yet. Finish a winning game to claim the top spot.</p>'}<button class="wide pri" data-go="${boardTab}">Play ${INFO[boardTab].name}</button>`;return}
- if(view==='lobby'){$.innerHTML=`<header><div class="brandrow"><i class="logo" role="img" aria-label="SkrillaKards logo"></i><h1>Skrilla<span>Cards</span></h1></div><a class="shop" href="https://skrilla242.github.io/skrillakards-website/#stores" target="_blank" rel="noopener">Visit store</a></header><div class="hero"><span class="eyebrow">Free · No ads · Play chips only</span><h2>Cards, arcade and <span>puzzles</span></h2><p>Pick a game, learn the rules, and get on the winner board.</p></div><div class="row">Playing as <b>${esc(player)}</b><button data-n="edit">Change name</button></div>${GROUPS.map(([n,ks])=>`<h3>${n}</h3><div class="grid">${ks.map(tile).join('')}${n==='Misc'?'<button class="tile" data-go="magic"><i>✦</i><b>Magic tricks</b><span>10 card tricks to learn</span></button>':''}</div>`).join('')}<button class="wide pri" data-go="rules">Rules and strategy</button><button class="wide" data-go="boards">Winner boards</button>`;return}
+ if(view==='lobby'){const groups=GROUPS.filter(([n])=>tab==='casino'?n==='Casino':n!=='Casino');$.innerHTML=`<header><div class="brandrow"><i class="logo" role="img" aria-label="SkrillaKards logo"></i><h1>Skrilla<span>Cards</span></h1></div><a class="shop" href="https://skrilla242.github.io/skrillakards-website/#stores" target="_blank" rel="noopener">Visit store</a></header><div class="marquee"><div><span class="eyebrow">Free · No ads · Play chips only</span><h2>Cards, casino and <span>arcade</span></h2><p>Pull up a seat and get on the winner board.</p></div></div><nav class="tabs" aria-label="Sections">${[['games','Games'],['casino','Casino'],['guide','Casino guide']].map(([k,n])=>`<button data-lobby="${k}" ${tab===k?'class="pri" aria-pressed="true"':''}>${n}</button>`).join('')}</nav>${tab==='guide'?guidePage():`<div class="row">Playing as <b>${esc(player)}</b><button data-n="edit">Change name</button></div>${tab==='casino'?`<p class="note">Your chips: <b>${money(chips)}</b>. They carry from table to table, except Hold’em.</p>`:''}${groups.map(([n,ks])=>`<h3>${n==='Casino'?'Casino floor':n}</h3><div class="grid">${ks.map(tile).join('')}${n==='Misc'?'<button class="tile" data-go="magic"><i>✦</i><b>Magic tricks</b><span>10 card tricks to learn</span></button>':''}</div>`).join('')}<button class="wide pri" data-go="rules">Rules and strategy</button><button class="wide" data-go="boards">Winner boards</button>`}<h3>Theme</h3>${themePicker()}`;return}
  if(view==='rules'){const i=INFO[ruleTab];$.innerHTML=`<header><h2>Rules and strategy</h2>${'<button data-go="lobby">Games</button>'}</header><div class="row">${ORDER.map(k=>`<button ${k===ruleTab?'class="pri" aria-pressed="true"':''} data-tab="${k}">${INFO[k].name}</button>`).join('')}</div><h3>How to play ${i.name}</h3>${ul(i.rules)}<h3>Strategy tips</h3>${ul(i.tips)}<button class="wide pri" data-go="${ruleTab}">Play ${i.name}</button>`;return}
  if(view==='magic'){$.innerHTML=`<header><h2>Magic tricks</h2><button data-go="lobby">Games</button></header><p>10 card tricks that need no sleight of hand. Practice each one alone first.</p>${TRICKS.map(([t,w,st],i)=>`<details><summary>${i+1}. ${t}</summary><p>${w}</p><ol>${st.map(x=>`<li>${x}</li>`).join('')}</ol></details>`).join('')}`;return}
  const g=GAMES[view];
@@ -283,6 +323,9 @@ $.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disab
  if(d.a==='new'||d.a==='deal'||d.a==='again')sfxDeal=true;
  if('sfx' in d){sfxOn=!sfxOn;try{localStorage.setItem('skrilla-sfx',sfxOn?'1':'0')}catch(e){}wake();sfx('place');render()}
  else if(d.n){if(d.n==='save')saveName();else{editName=true;render()}}
+ else if(d.lobby){tab=d.lobby;render()}
+ else if(d.city){city=d.city;render()}
+ else if(d.themePick){theme=d.themePick;document.documentElement.dataset.skin=theme;try{localStorage.setItem('skrilla-theme',theme)}catch(e){}render()}
  else if(d.board){boardTab=d.board;render()}
  else if(d.tab){ruleTab=d.tab;render()}
  else if(d.go){if(d.rule)ruleTab=d.rule;go(d.go)}
@@ -1335,7 +1378,169 @@ const cribbage={
  hint(){const g=G.cribbage;if(g.phase==='discard'){const[a,b]=this.throwTo(g,0);return `Send ${label(a)} and ${label(b)} to the crib.`}
   if(g.phase==='play')return g.turn===0?`Play ${label(this.choose(g,0))}.`:'Wait for the computer.';return g.phase==='show'?'Deal the next hand.':'Start a new game.'}
 };
-const GAMES={pyramid,cribbage,run:runGame,chase:chaseGame,doc:doctor,holdem,stack:stackGame,vault,trail,freecell,gin,rummy,deuces,solitaire:sol,spades,hearts,euchre,blackjack,craps,mines,spider,golf,dice,words};
+/* ---------- casino floor: shared chips, nothing is taken until you play ---------- */
+const chipBar=extra=>`<div class="scores"><span>Chips ${money(chips)}</span><span>${extra}</span></div>`;
+const stepper=(bet,fixed)=>`<button data-a="bet" data-v="-25">−25</button><button data-a="bet" data-v="-5">−5</button><button data-a="bet" data-v="5">+5</button><button data-a="bet" data-v="25">+25</button>`;
+const clampBet=(n)=>Math.max(5,Math.min(500,n));
+const refill=need=>chips<need?btn('Refill to 1,000 chips','refill'):'';
+const refilled=a=>{if(a!=='refill')return false;chips=1000;save();return true};
+const won=(net,g)=>{save();sfx(net>0?'win':net<0?'lose':'place');return net>0?`You win ${money(net)}.`:net<0?`You lose ${money(-net)}.`:'You break even.'};
+const cardRow=(cs,o={})=>`<div class="row">${cs.map((c,i)=>`<div style="width:54px">${card(c,{down:o.down})}</div>`).join('')||'<div style="height:76px"></div>'}</div>`;
+
+/* roulette, American wheel */
+const REDS=[1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36];
+const OUTS={red:['Red',1,n=>REDS.includes(n)],black:['Black',1,n=>n>0&&n<37&&!REDS.includes(n)],odd:['Odd',1,n=>n>0&&n<37&&n%2===1],even:['Even',1,n=>n>0&&n<37&&n%2===0],low:['1 to 18',1,n=>n>0&&n<19],high:['19 to 36',1,n=>n>18&&n<37],d1:['1st 12',2,n=>n>0&&n<13],d2:['2nd 12',2,n=>n>12&&n<25],d3:['3rd 12',2,n=>n>24&&n<37],c1:['Column 1',2,n=>n>0&&n<37&&n%3===1],c2:['Column 2',2,n=>n>0&&n<37&&n%3===2],c3:['Column 3',2,n=>n>0&&n<37&&n%3===0]};
+const pocket=n=>n===37?'00':String(n), colorOf=n=>n===0||n===37?'g':REDS.includes(n)?'rd':'bk';
+const rouPay=(bets,n)=>Object.entries(bets).reduce((t,[k,v])=>{const o=OUTS[k];return t+(o?(o[2](n)?v*(o[1]+1):0):(+k.slice(1)===n?v*36:0))},0);
+const roulette={
+ start(){G.roulette={bets:{},last:{},chip:5,n:null,hist:[],note:'Pick a chip, tap your bets, then spin.'}},
+ total:b=>Object.values(b).reduce((a,v)=>a+v,0),
+ act(a,v){const g=G.roulette;if(refilled(a))return;
+  if(a==='chip')g.chip=+v;else if(a==='clear')g.bets={};
+  else if(a==='put'){if(this.total(g.bets)+g.chip<=chips)g.bets[v]=(g.bets[v]||0)+g.chip;else g.note='Not enough chips for that bet.'}
+  else if(a==='again'){if(this.total(g.last)<=chips)g.bets={...g.last}}
+  else if(a==='deal'){const stake=this.total(g.bets);if(!stake||stake>chips)return;const n=Math.random()*38|0,back=rouPay(g.bets,n);chips+=back-stake;g.n=n;g.hist=[n,...g.hist].slice(0,10);g.last=g.bets;g.bets={};g.note=`${pocket(n)} ${({g:'green',rd:'red',bk:'black'})[colorOf(n)]}. `+won(back-stake)}},
+ draw(){const g=G.roulette,b=(k,label,cls='')=>`<button class="rn ${cls}" data-a="put" data-v="${k}">${label}${g.bets[k]?`<small>${g.bets[k]}</small>`:''}</button>`,stake=this.total(g.bets);
+  return chipBar('On the table '+stake)+`<div class="wheel ${g.n===null?'':colorOf(g.n)}" role="status">${g.n===null?'—':pocket(g.n)}</div><p class="note">Last spins: ${g.hist.map(pocket).join(' · ')||'none yet'}</p><div class="msg" aria-live="polite">${g.note}</div>
+  <div class="row">${[5,25,100].map(c=>`<button data-a="chip" data-v="${c}" ${g.chip===c?'class="pri" aria-pressed="true"':''}>${c} chip</button>`).join('')}</div>
+  <div class="nums zero">${b('n0','0','g')}${b('n37','00','g')}</div><div class="nums">${Array.from({length:36},(_,i)=>b('n'+(i+1),i+1,colorOf(i+1))).join('')}${['c1','c2','c3'].map(k=>b(k,'2:1')).join('')}</div>
+  <div class="outs three">${['d1','d2','d3'].map(k=>b(k,OUTS[k][0])).join('')}</div><div class="outs">${['low','even','red','black','odd','high'].map(k=>b(k,OUTS[k][0],k==='red'?'rd':k==='black'?'bk':'')).join('')}</div>
+  <div class="row">${btn('Spin','deal',1,!stake||stake>chips)}${btn('Clear bets','clear',0,!stake)}${btn('Same bets','again',0,!this.total(g.last)||this.total(g.last)>chips)}${refill(5)}</div>`},
+ hint(){return 'Every bet on a double-zero wheel has the same 5.26% house edge. Outside bets simply swing less. A single-zero wheel, if you find one, is better.'}
+};
+
+/* slots: one payline, three reels */
+const SYM=['🍒','🍋','🔔','BAR','⭐','7'],WEIGHT=[7,7,5,4,3,2],TRIPLE=[5,10,15,30,60,150];
+const spinReel=()=>{let n=Math.random()*28|0,i=0;while(n>=WEIGHT[i])n-=WEIGHT[i++];return i};
+function slotPay(r){if(r[0]===r[1]&&r[1]===r[2])return TRIPLE[r[0]];const c=r.filter(x=>x===0).length;return c===2?3:0}
+const slots={
+ start(){G.slots={bet:5,r:[5,5,5],note:'Line up three. Two cherries pay too.',spun:0}},
+ act(a,v){const g=G.slots;if(refilled(a))return;
+  if(a==='bet')g.bet=Math.max(1,Math.min(100,g.bet+ +v));
+  else if(a==='deal'){if(chips<g.bet)return;g.r=[spinReel(),spinReel(),spinReel()];g.spun++;const back=slotPay(g.r)*g.bet;chips+=back-g.bet;g.note=back?`You win ${money(back-g.bet)}!`:'No win this time.';save();sfx(back>g.bet?'win':'place')}},
+ draw(){const g=G.slots;return chipBar('Bet '+g.bet)+`<div class="reels">${g.r.map(i=>`<span class="${i===3?'bar':i===5?'seven':''}" style="--d:${g.spun%2}">${SYM[i]}</span>`).join('')}</div><div class="msg" aria-live="polite">${g.note}</div><div class="row">${[-5,-1,1,5].map(n=>`<button data-a="bet" data-v="${n}">${n>0?'+':'−'}${Math.abs(n)}</button>`).join('')}${btn('Spin','deal',1,chips<g.bet)}${refill(g.bet)}</div>
+  <table class="sc"><thead><tr><th>Line</th><th>Pays (times your bet)</th></tr></thead><tbody>${[5,4,3,2,1,0].map(i=>`<tr><td>${SYM[i]} ${SYM[i]} ${SYM[i]}</td><td>${TRIPLE[i]}</td></tr>`).join('')}<tr><td>Any two 🍒</td><td>3</td></tr></tbody></table>`},
+ hint(){return 'No strategy changes a slot spin. Set a budget and a stopping point before you start.'}
+};
+
+/* baccarat, punto banco */
+const bv=c=>c.r===14?1:c.r>9?0:c.r, bt=h=>h.reduce((a,c)=>a+bv(c),0)%10;
+function bacDeal(draw){const p=[draw()],b=[draw()];p.push(draw());b.push(draw());
+ if(bt(p)<8&&bt(b)<8){let third=null;if(bt(p)<=5){const c=draw();p.push(c);third=bv(c)}const t=bt(b);
+  if(third===null?t<=5:t<=2||(t===3&&third!==8)||(t===4&&third>=2&&third<=7)||(t===5&&third>=4&&third<=7)||(t===6&&(third===6||third===7)))b.push(draw())}
+ return{p,b}}
+const BACS={player:'Player',banker:'Banker',tie:'Tie'};
+const baccarat={
+ start(){G.baccarat={shoe:deck(2,14,6),bet:25,side:'banker',p:[],b:[],road:[],note:'Choose a side and deal.'}},
+ act(a,v){const g=G.baccarat;if(refilled(a))return;
+  if(a==='bet')g.bet=clampBet(g.bet+ +v);else if(a==='side')g.side=v;
+  else if(a==='deal'){if(chips<g.bet)return;if(g.shoe.length<20)g.shoe=deck(2,14,6);const{p,b}=bacDeal(()=>g.shoe.pop());g.p=p;g.b=b;
+   const r=bt(p)>bt(b)?'player':bt(b)>bt(p)?'banker':'tie';g.road=[...g.road,r[0].toUpperCase()].slice(-18);
+   const net=r===g.side?g.bet*(r==='tie'?8:r==='banker'?.95:1):r==='tie'?0:-g.bet;chips+=net;g.note=(r==='tie'?'Tie. ':BACS[r]+' wins. ')+(r==='tie'&&g.side!=='tie'?'Your bet is returned.':won(net));save()}},
+ draw(){const g=G.baccarat;return chipBar('Bet '+g.bet)+`<div class="pit"><span class="note">Banker ${g.b.length?bt(g.b):''}</span>${cardRow(g.b)}<span class="note">Player ${g.p.length?bt(g.p):''}</span>${cardRow(g.p)}</div><p class="note">Results: ${g.road.join(' ')||'none yet'}</p><div class="msg" aria-live="polite">${g.note}</div>
+  <div class="row">${Object.entries(BACS).map(([k,n])=>`<button data-a="side" data-v="${k}" ${g.side===k?'class="pri" aria-pressed="true"':''}>${n} ${k==='tie'?'8:1':k==='banker'?'0.95:1':'1:1'}</button>`).join('')}</div><div class="row">${stepper()}${btn('Deal','deal',1,chips<g.bet)}${refill(g.bet)}</div>`},
+ hint(){return 'Banker is the best bet, with about a 1.06% house edge. Player is close at 1.24%. Skip the Tie, which is over 14%.'}
+};
+
+/* video poker, 9/6 Jacks or Better */
+const VP=[['Royal flush',250],['Straight flush',50],['Four of a kind',25],['Full house',9],['Flush',6],['Straight',4],['Three of a kind',3],['Two pair',2],['Jacks or better',1]];
+function vpRank(h){const v=five(h),cat=Math.floor(v/15**5),top=Math.floor(v/15**4)%15;
+ if(cat===8)return top===14?0:1;if(cat>=2)return[0,0,7,6,5,4,3,2][cat];return cat===1&&top>=11?8:-1}
+const vpoker={
+ start(){G.vpoker={coins:5,hand:[],held:[],phase:'bet',hit:-1,note:'Deal, tap the cards to keep, then draw.'}},
+ act(a,v){const g=G.vpoker;if(refilled(a))return;const bet=g.coins*5;
+  if(a==='coins'){if(g.phase==='bet')g.coins=g.coins%5+1}
+  else if(a==='deal'){if(g.phase!=='bet'||chips<bet)return;chips-=bet;save();g.deck=deck(2,14);g.hand=g.deck.splice(0,5);g.held=[];g.hit=-1;g.phase='draw';g.note='Tap the cards to keep.'}
+  else if(a==='hold'){if(g.phase==='draw')g.held[+v]=!g.held[+v]}
+  else if(a==='drawn'){if(g.phase!=='draw')return;g.hand=g.hand.map((c,i)=>g.held[i]?c:g.deck.pop());g.phase='bet';g.hit=vpRank(g.hand);
+   const pay=g.hit<0?0:(g.hit===0&&g.coins===5?800:VP[g.hit][1])*bet;chips+=pay;g.note=g.hit<0?'No win.':`${VP[g.hit][0]}: ${money(pay)} chips.`;save();sfx(pay>bet?'win':'place')}},
+ draw(){const g=G.vpoker,bet=g.coins*5,live=g.phase==='draw';return chipBar('Bet '+bet)+`<table class="sc pay"><tbody>${VP.map(([n,p],i)=>`<tr ${g.hit===i?'class="hit"':''}><td>${n}</td><td>${money((i===0&&g.coins===5?800:p)*bet)}</td></tr>`).join('')}</tbody></table>
+  <div class="vp">${[0,1,2,3,4].map(i=>`<div>${card(g.hand[i],g.hand[i]?{a:live?`data-a="hold" data-v="${i}"`:'disabled',cls:g.held[i]?'sel':''}:{})}<span>${g.held[i]?'HELD':'&nbsp;'}</span></div>`).join('')}</div><div class="msg" aria-live="polite">${g.note}</div>
+  <div class="row">${live?btn('Draw','drawn',1):`<button data-a="coins">Coins: ${g.coins}</button>${btn('Deal','deal',1,chips<bet)}${refill(bet)}`}</div>`},
+ hint(){const g=G.vpoker;if(g.phase!=='draw')return 'Play 5 coins to get the 800-to-1 royal flush bonus.';const h=g.hand,r=vpRank(h),n={};h.forEach(c=>n[c.r]=(n[c.r]||0)+1);
+  if(r>=0&&r<=5)return `Keep all five: you already have a ${VP[r][0].toLowerCase()}.`;
+  const suit=[0,1,2,3].map(s=>h.filter(c=>c.s===s)).find(x=>x.length>=4),royal=[0,1,2,3].map(s=>h.filter(c=>c.s===s&&c.r>=10)).find(x=>x.length>=3);
+  if(suit&&suit.filter(c=>c.r>=10).length===4)return 'Keep the four royal cards, even over a flush or pair.';
+  if(r===6||r===7)return 'Keep the matching cards.';if(royal&&royal.length===4)return 'Keep the four to a royal flush.';
+  if(r===8)return 'Keep your high pair.';if(royal)return 'Keep the three to a royal flush.';if(suit)return 'Keep the four cards of one suit.';
+  if(Object.values(n).includes(2))return 'Keep the low pair.';return h.some(c=>c.r>=11)?'Keep one or two high cards (Jack or better), preferably of one suit.':'Throw all five away.'}
+};
+
+/* three card poker */
+const TN=['High card','Pair','Flush','Straight','Three of a kind','Straight flush'];
+function three(h){const r=h.map(c=>c.r).sort((a,b)=>b-a),flush=h.every(c=>c.s===h[0].s),wheel=r.join()==='14,3,2',straight=wheel||(r[0]-r[1]===1&&r[1]-r[2]===1),pair=r[0]===r[1]||r[1]===r[2];
+ const cat=straight&&flush?5:r[0]===r[2]?4:straight?3:flush?2:pair?1:0,k=wheel?[3,2,1]:cat===1?[r[1],r[1],r[0]===r[1]?r[2]:r[0]]:r;return{cat,v:((cat*15+k[0])*15+k[1])*15+k[2]}}
+const TBONUS={3:1,4:4,5:5},TPLUS={1:1,2:3,3:6,4:30,5:40};
+const threecard={
+ start(){G.threecard={bet:25,plus:false,p:[],d:[],phase:'bet',note:'Place your ante and deal.'}},
+ act(a,v){const g=G.threecard;if(refilled(a))return;const need=g.bet*(g.plus?2:1);
+  if(a==='bet'){if(g.phase==='bet')g.bet=clampBet(g.bet+ +v)}else if(a==='plus'){if(g.phase==='bet')g.plus=!g.plus}
+  else if(a==='deal'){if(g.phase!=='bet'||chips<need)return;chips-=need;save();const d=deck(2,14);g.p=d.splice(0,3);g.d=d.splice(0,3);g.phase='play';g.live=g.plus;g.note=`You have ${TN[three(g.p).cat].toLowerCase()}. Play or fold?`}
+  else if(a==='play'||a==='fold'){if(g.phase!=='play'||(a==='play'&&chips<g.bet))return;const me=three(g.p),dl=three(g.d),q=dl.cat>0||Math.max(...g.d.map(c=>c.r))>=12;let back=0,staked=g.bet+(g.live?g.bet:0),note='';
+   if(g.live&&me.cat)back+=g.bet*(TPLUS[me.cat]+1);
+   if(a==='fold')note='You fold. ';else{chips-=g.bet;staked+=g.bet;back+=g.bet*(TBONUS[me.cat]||0);
+    if(!q){back+=g.bet*3;note='Dealer does not qualify. '}else if(me.v>dl.v){back+=g.bet*4;note='You beat the dealer. '}else if(me.v===dl.v){back+=g.bet*2;note='Push. '}else note=`Dealer wins with ${TN[dl.cat].toLowerCase()}. `}
+   chips+=back;g.phase='bet';g.note=note+won(back-staked)}},
+ draw(){const g=G.threecard,play=g.phase==='play';return chipBar('Ante '+g.bet+(g.plus?' + Pair Plus':''))+`<div class="pit"><span class="note">Dealer</span>${play?cardRow([null,null,null].map(()=>({s:0,r:2})),{down:1}):cardRow(g.d)}<span class="note">You</span>${cardRow(g.p)}</div><div class="msg" aria-live="polite">${g.note}</div><div class="row">${play?btn('Play (+'+g.bet+')','play',1,chips<g.bet)+btn('Fold','fold'):stepper()+`<button data-a="plus" aria-pressed="${g.plus}" ${g.plus?'class="pri"':''}>Pair Plus ${g.plus?'on':'off'}</button>${btn('Deal','deal',1,chips<g.bet*(g.plus?2:1))}${refill(g.bet*(g.plus?2:1))}`}</div>`},
+ hint(){const g=G.threecard;if(g.phase!=='play')return 'Ante and Play has a lower house edge than Pair Plus.';const r=g.p.map(c=>c.r).sort((a,b)=>b-a),ok=three(g.p).cat>0||r[0]>12||(r[0]===12&&(r[1]>6||(r[1]===6&&r[2]>=4)));return `Basic strategy: <b>${ok?'Play':'Fold'}</b> (play Queen-6-4 or better).`}
+};
+
+/* keno: pick up to 10 of 80, the house draws 20 */
+const KENO={1:{1:3},2:{2:12},3:{2:1,3:42},4:{2:1,3:4,4:120},5:{3:2,4:20,5:450},6:{3:1,4:4,5:80,6:1500},7:{4:2,5:20,6:300,7:5000},8:{5:10,6:80,7:1000,8:10000},9:{5:5,6:40,7:300,8:4000,9:10000},10:{5:2,6:20,7:130,8:1000,9:4500,10:10000}};
+const keno={
+ start(){G.keno={picks:[],drawn:[],bet:5,note:'Pick 1 to 10 numbers.'}},
+ act(a,v){const g=G.keno;if(refilled(a))return;
+  if(a==='pick'){const n=+v,i=g.picks.indexOf(n);g.drawn=[];if(i>=0)g.picks.splice(i,1);else if(g.picks.length<10)g.picks.push(n)}
+  else if(a==='quick'){g.drawn=[];g.picks=shuffle(Array.from({length:80},(_,i)=>i+1)).slice(0,g.picks.length||6)}
+  else if(a==='clear'){g.picks=[];g.drawn=[]}
+  else if(a==='bet')g.bet=Math.max(1,Math.min(100,g.bet+ +v));
+  else if(a==='deal'){if(!g.picks.length||chips<g.bet)return;g.drawn=shuffle(Array.from({length:80},(_,i)=>i+1)).slice(0,20);const hit=g.picks.filter(n=>g.drawn.includes(n)).length,back=(KENO[g.picks.length][hit]||0)*g.bet;chips+=back-g.bet;g.note=`${hit} of ${g.picks.length} hit. `+won(back-g.bet)}},
+ draw(){const g=G.keno,pays=KENO[g.picks.length];return chipBar('Bet '+g.bet)+`<div class="keno">${Array.from({length:80},(_,i)=>{const n=i+1,p=g.picks.includes(n),d=g.drawn.includes(n);return `<button data-a="pick" data-v="${n}" class="${p?'p ':''}${d?'d':''}" aria-pressed="${p}">${n}</button>`}).join('')}</div><p class="note">${pays?'Pays '+Object.entries(pays).map(([h,m])=>`${h} hits ${money(m)}×`).join(' · '):'The pay table appears when you pick numbers.'}</p><div class="msg" aria-live="polite">${g.note}</div><div class="row">${[-5,-1,1,5].map(n=>`<button data-a="bet" data-v="${n}">${n>0?'+':'−'}${Math.abs(n)}</button>`).join('')}</div><div class="row">${btn('Draw 20','deal',1,!g.picks.length||chips<g.bet)}${btn('Quick pick','quick')}${btn('Clear','clear',0,!g.picks.length)}${refill(g.bet)}</div>`},
+ hint(){return 'Keno has one of the biggest house edges in a casino, often 25% or more. Keep bets small and treat it as a lottery.'}
+};
+
+/* ---------- Las Vegas, Reno and California guide ---------- */
+const GUIDE={'Las Vegas':[
+['Bellagio','The Strip','Lakefront resort known for its fountains.','https://www.marriott.com/en-us/hotels/lasbl/overview/'],
+['Caesars Palace and sister resorts','The Strip','Caesars Entertainment’s page for its Las Vegas resorts.','https://www.caesars.com/las-vegas'],
+['Wynn Las Vegas','North Strip','Upscale resort, casino and shows.','https://www.wynnlasvegas.com/'],
+['The Venetian','The Strip','All-suite resort with indoor canals.','https://www.venetianlasvegas.com/'],
+['Fontainebleau','North Strip','One of the newer Strip resorts, opened December 2023.','https://www.fontainebleaulasvegas.com/information'],
+['Circa','Downtown, Fremont Street','Adults-only resort and casino.','https://circalasvegas.com/'],
+['Golden Nugget','Downtown, Fremont Street','A longtime downtown casino hotel.','https://www.goldennugget.com/las-vegas/']],
+'Reno & Sparks':[
+['Grand Sierra Resort','East Reno','Large casino resort, with a 10,000-seat arena being built for Nevada basketball.','https://grandsierraresort.com/'],
+['Peppermill','South Virginia Street','Casino resort and spa.','https://www.peppermillreno.com/'],
+['Atlantis','South Virginia Street','Casino resort and spa near the convention center.','https://atlantiscasino.com/'],
+['The Row: Eldorado, Silver Legacy, Circus Circus','Downtown Reno','Three connected Caesars properties.','https://www.caesars.com/reno'],
+['J Resort','Downtown Reno','Casino hotel on the former Sands Regency site.','https://jresortreno.com/'],
+['Nugget Casino Resort','Sparks','Casino resort just east of Reno.','https://visitrenotahoe.com/lodging/hotels/nugget-casino-resort/']],
+'California':[
+['Thunder Valley Casino Resort','Lincoln, near Sacramento','Tribal casino resort.','https://www.visitplacer.com/discover/thunder-valley-casino-resort/','Visitor listing'],
+['Hard Rock Hotel & Casino Sacramento','Wheatland','Casino hotel at Fire Mountain.','https://casino.hardrock.com/sacramento/'],
+['Sky River Casino','Elk Grove','Casino just south of Sacramento.','https://www.visitsacramento.com/listing/sky-river-casino/7138','Visitor listing'],
+['Cache Creek Casino Resort','Brooks, Capay Valley','Casino resort northwest of Sacramento.','https://www.visitsacramento.com/listing/cache-creek-casino-resort/349/','Visitor listing'],
+['Graton Resort & Casino','Rohnert Park, Sonoma County','Large casino resort north of San Francisco.','https://www.sonomacounty.com/profiles/graton-resort-casino','Visitor listing'],
+['San Pablo Lytton Casino','San Pablo, East Bay','Casino close to San Francisco and Oakland.','https://www.sanpablolytton.com/'],
+['Bay 101','San Jose','Card room with poker and table games.','https://www.bay101.com/'],
+['Chukchansi Gold Resort & Casino','Coarsegold, near Yosemite','Tribal casino resort north of Fresno.','https://chukchansigold.com/'],
+['Yaamava’ Resort & Casino','Highland, Inland Empire','Large casino resort near San Bernardino.','https://www.forbestravelguide.com/hotels/inland-empire-california/yaamava-resort-casino','Travel guide'],
+['Pechanga Resort Casino','Temecula','Large casino resort in wine country.','https://www.pechanga.com'],
+['Morongo Casino Resort & Spa','Cabazon, near Palm Springs','Casino resort off Interstate 10.','https://www.morongocasinoresort.com/about-morongo']]};
+const PLAN={'Las Vegas':['Official Las Vegas visitor guide','https://www.visitlasvegas.com/hotels-casinos/hotels/on-the-strip/'],'Reno & Sparks':['Visit Reno Tahoe','https://visitrenotahoe.com/'],'California':['California’s list of tribal casinos (PDF)','https://www.cgcc.ca.gov/documents/Tribal/List_of-Casinos_alpha_by_tribe_name.pdf']};
+const link=(t,u)=>`<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`;
+let city='Las Vegas';
+const guidePage=()=>`<div class="row">${Object.keys(GUIDE).map(c=>`<button data-city="${c}" ${c===city?'class="pri" aria-pressed="true"':''}>${c}</button>`).join('')}</div>${GUIDE[city].map(([n,w,d,u,t])=>`<article class="place"><h4>${n}</h4><span>${w}</span><p>${d}</p>${link(t||'Visit site',u)}</article>`).join('')}
+ ${city==='Las Vegas'?'<p class="note">Coming next: Hard Rock Las Vegas, with a guitar-shaped tower on the old Mirage site, expected late 2027.</p>':''}<p class="row">${link(...PLAN[city])}</p>
+ <h3>Play it safe</h3><p>${city==='California'?'California age limits are 18 or 21 depending on the casino, so check before you go.':'You must be 21 to gamble in Nevada.'} If gambling stops being fun, call or text <b>1-800-MY-RESET</b>, the National Problem Gambling Helpline, or see the ${city==='California'?link('California Council on Problem Gambling','https://calpg.org/'):link('Nevada Council on Problem Gambling','https://www.nevadacouncil.org/')}.</p><p class="note">Listed December 2026. SkrillaKards is not affiliated with these businesses; check their sites for current details.</p>`;
+
+/* ---------- themes ---------- */
+const THEMES={neon:'Neon Strip',felt:'Green Felt',roller:'High Roller',reno:'Reno Sunset',store:'SkrillaKards'};
+let theme='neon';try{const t=localStorage.getItem('skrilla-theme');if(THEMES[t])theme=t}catch(e){}
+document.documentElement.dataset.skin=theme;
+const themePicker=()=>`<div class="themes" role="group" aria-label="Theme">${Object.entries(THEMES).map(([k,n])=>`<button data-theme-pick="${k}" aria-pressed="${k===theme}"><i class="sw sw-${k}"></i>${n}</button>`).join('')}</div>`;
+
+const GAMES={roulette,slots,baccarat,vpoker,threecard,keno,pyramid,cribbage,run:runGame,chase:chaseGame,doc:doctor,holdem,stack:stackGame,vault,trail,freecell,gin,rummy,deuces,solitaire:sol,spades,hearts,euchre,blackjack,craps,mines,spider,golf,dice,words};
 if(!netInvite())render();
 </script>
 
